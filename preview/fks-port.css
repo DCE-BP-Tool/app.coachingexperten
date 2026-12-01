@@ -434,3 +434,7 @@ html body #fks-root .ck-list{border-radius:18px!important}
 html body #fks-root .fx-ic svg.sfi{width:40px!important;height:40px!important;fill:#1881B0!important;stroke:none!important}
 html body #fks-root .feat-grid .fx-ic svg.sfi{width:44px!important;height:44px!important}
 html body #fks-root .rg-box .fx-ic svg.sfi,html body #fks-root .rg-docs .fx-ic svg.sfi{width:32px!important;height:32px!important}
+/* Große Container so breit wie auf der App-Startseite */
+html body #fks-root .use-box,html body #fks-root .pro-box,html body #fks-root .final-box{max-width:1080px!important;margin-left:auto!important;margin-right:auto!important}
+@media (min-width:981px){html body #fks-root .final-box{grid-template-columns:minmax(0,1fr) 300px!important;padding:72px 72px!important;gap:56px!important}
+html body #fks-root .final-fig{max-width:260px;justify-self:center}}
