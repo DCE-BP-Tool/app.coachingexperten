@@ -234,57 +234,57 @@ html body #fks-root .hero-usp li{color:#1d1d1f;font-weight:500;letter-spacing:-.
    T1 Display 80→42 · T2 Abschnitt 56→32 · T3 Box-Überschrift 44→30 · T4 Panel-Titel 28→24
    T5 Titel 21→19 · T6 Kachel-Titel 19→17 · L Einleitung 21→18 · LB Einleitung in Box 19→17
    B Fließtext 17→16 · BS Kachel-Text 15 · S Beschriftung 15 · C Kleinzeile 13 */
-html body html body #fks-root{--t1:clamp(42px,5.4vw,80px);--t2:clamp(32px,3.9vw,56px);--t3:clamp(30px,3vw,44px);--t4:clamp(24px,2vw,28px);--t5:clamp(19px,1.5vw,21px);--t6:clamp(17px,1.35vw,19px);--l:clamp(18px,1.5vw,21px);--lb:clamp(17px,1.35vw,19px);--b:clamp(16px,1.2vw,17px)}
+html body #fks-root{--t1:clamp(42px,5.4vw,80px);--t2:clamp(32px,3.9vw,56px);--t3:clamp(30px,3vw,44px);--t4:clamp(24px,2vw,28px);--t5:clamp(19px,1.5vw,21px);--t6:clamp(17px,1.35vw,19px);--l:clamp(18px,1.5vw,21px);--lb:clamp(17px,1.35vw,19px);--b:clamp(16px,1.2vw,17px)}
 /* T1 */
-html body html body #fks-root .hero-h1{font-size:var(--t1);line-height:1.04;letter-spacing:-.04em;font-weight:500}
+html body #fks-root .hero-h1{font-size:var(--t1);line-height:1.04;letter-spacing:-.04em;font-weight:500}
 /* T2 */
-html body html body #fks-root .band .sec-h,html body html body #fks-root .sec-h,html body html body #fks-root .use-h{font-size:var(--t2);line-height:1.08;letter-spacing:-.032em;font-weight:500;margin-bottom:20px}
+html body #fks-root .band .sec-h,html body #fks-root .sec-h,html body #fks-root .use-h{font-size:var(--t2);line-height:1.08;letter-spacing:-.032em;font-weight:500;margin-bottom:20px}
 /* T3: Überschriften in Boxen */
-html body html body #fks-root .pro-h,html body html body #fks-root .final-copy h2{font-size:var(--t3);line-height:1.1;letter-spacing:-.028em;font-weight:500}
+html body #fks-root .pro-h,html body #fks-root .final-copy h2{font-size:var(--t3);line-height:1.1;letter-spacing:-.028em;font-weight:500}
 /* T4 */
-html body html body #fks-root .use-panel h3{font-size:var(--t4);line-height:1.2;letter-spacing:-.022em;font-weight:500}
+html body #fks-root .use-panel h3{font-size:var(--t4);line-height:1.2;letter-spacing:-.022em;font-weight:500}
 /* T5 */
-html body html body #fks-root .feat-grid h3,html body html body #fks-root .faq summary,html body html body #fks-root .card-kicker,html body html body #fks-root .steps li b,html body html body #fks-root .toc-sheet .toc-h,html body html body #fks-root .toc-sheet > span{font-size:var(--t5);line-height:1.3;letter-spacing:-.018em;font-weight:600}
+html body #fks-root .feat-grid h3,html body #fks-root .faq summary,html body #fks-root .card-kicker,html body #fks-root .steps li b,html body #fks-root .toc-sheet .toc-h,html body #fks-root .toc-sheet > span{font-size:var(--t5);line-height:1.3;letter-spacing:-.018em;font-weight:600}
 /* T6 */
-html body html body #fks-root .facts-in li b,html body html body #fks-root .pro-steps b{font-size:var(--t6);line-height:1.3;letter-spacing:-.014em;font-weight:600}
+html body #fks-root .facts-in li b,html body #fks-root .pro-steps b{font-size:var(--t6);line-height:1.3;letter-spacing:-.014em;font-weight:600}
 /* L: Einleitungen unter Abschnittsüberschriften */
-html body html body #fks-root .hero-sub,html body html body #fks-root .sec-sub,html body html body #fks-root .sec-p,html body html body #fks-root .sec-top .sec-p,html body html body #fks-root .contents .sec-p{font-size:var(--l);line-height:1.5;letter-spacing:-.008em;font-weight:300}
+html body #fks-root .hero-sub,html body #fks-root .sec-sub,html body #fks-root .sec-p,html body #fks-root .sec-top .sec-p,html body #fks-root .contents .sec-p{font-size:var(--l);line-height:1.5;letter-spacing:-.008em;font-weight:300}
 /* LB: Einleitungen in Boxen */
-html body html body #fks-root .pro-p,html body html body #fks-root .final-copy p,html body html body #fks-root .use-panel p{font-size:var(--lb);line-height:1.55;letter-spacing:-.006em;font-weight:300}
+html body #fks-root .pro-p,html body #fks-root .final-copy p,html body #fks-root .use-panel p{font-size:var(--lb);line-height:1.55;letter-spacing:-.006em;font-weight:300}
 /* B: Fließtext */
-html body html body #fks-root .feat-grid p,html body html body #fks-root .faq details p,html body html body #fks-root .steps li span,html body html body #fks-root .use-note{font-size:var(--b);line-height:1.6;font-weight:300}
+html body #fks-root .feat-grid p,html body #fks-root .faq details p,html body #fks-root .steps li span,html body #fks-root .use-note{font-size:var(--b);line-height:1.6;font-weight:300}
 /* BS: Text in kleinen Kacheln */
-html body html body #fks-root .facts-in li span,html body html body #fks-root .facts-in .fx-t,html body html body #fks-root .pro-steps li span:not(.pro-n),html body html body #fks-root .contents-facts dd{font-size:15px;line-height:1.5;font-weight:300}
+html body #fks-root .facts-in li span,html body #fks-root .facts-in .fx-t,html body #fks-root .pro-steps li span:not(.pro-n),html body #fks-root .contents-facts dd{font-size:15px;line-height:1.5;font-weight:300}
 /* S: Beschriftungen, Listen, Buttons */
-html body html body #fks-root .hero-usp li,html body html body #fks-root .pro-usp li,html body html body #fks-root .final-usp li,html body html body #fks-root .use-panel ul li{font-size:15px;line-height:1.45;font-weight:500;letter-spacing:-.006em}
-html body html body #fks-root .band .btn,html body html body #fks-root .final .btn,html body html body #fks-root .use-box .btn,html body html body #fks-root .pro-box .btn{font-size:16px;font-weight:500;min-height:50px;padding-left:28px;padding-right:28px}
+html body #fks-root .hero-usp li,html body #fks-root .pro-usp li,html body #fks-root .final-usp li,html body #fks-root .use-panel ul li{font-size:15px;line-height:1.45;font-weight:500;letter-spacing:-.006em}
+html body #fks-root .band .btn,html body #fks-root .final .btn,html body #fks-root .use-box .btn,html body #fks-root .pro-box .btn{font-size:16px;font-weight:500;min-height:50px;padding-left:28px;padding-right:28px}
 /* C: Kleinzeilen */
-html body html body #fks-root .pro-k,html body html body #fks-root .pro-steps-h,html body html body #fks-root .use-sub,html body html body #fks-root .foot,html body html body #fks-root .foot a{font-size:13px;letter-spacing:0}
-html body html body #fks-root .pro-k,html body html body #fks-root .pro-steps-h,html body html body #fks-root .use-sub{font-weight:600}
+html body #fks-root .pro-k,html body #fks-root .pro-steps-h,html body #fks-root .use-sub,html body #fks-root .foot,html body #fks-root .foot a{font-size:13px;letter-spacing:0}
+html body #fks-root .pro-k,html body #fks-root .pro-steps-h,html body #fks-root .use-sub{font-weight:600}
 /* Rhythmus: Überschrift → Einleitung → Inhalt */
-html body html body #fks-root .sec-sub{margin:0 auto 64px}
-html body html body #fks-root .sec-top{gap:20px;margin-bottom:64px}
-html body html body #fks-root .sec-top .sec-h{margin-bottom:0}
-html body html body #fks-root .hero-sub{max-width:640px}
-html body html body #fks-root .toc-head > span:first-child{font-size:var(--t5);font-weight:600;letter-spacing:-.018em}
-html body html body #fks-root .use-panel .use-note{font-size:var(--b);line-height:1.6}
-html body html body #fks-root .prog-lbl,html body html body #fks-root .q-hint{font-size:14px}
+html body #fks-root .sec-sub{margin:0 auto 64px}
+html body #fks-root .sec-top{gap:20px;margin-bottom:64px}
+html body #fks-root .sec-top .sec-h{margin-bottom:0}
+html body #fks-root .hero-sub{max-width:640px}
+html body #fks-root .toc-head > span:first-child{font-size:var(--t5);font-weight:600;letter-spacing:-.018em}
+html body #fks-root .use-panel .use-note{font-size:var(--b);line-height:1.6}
+html body #fks-root .prog-lbl,html body #fks-root .q-hint{font-size:14px}
 /* Saubere Zeilenumbrüche: Überschriften ausgeglichen, Absätze ohne einzelne Wörter am Ende */
-html body html body #fks-root h1,html body html body #fks-root h2,html body html body #fks-root h3{text-wrap:balance}
-html body html body #fks-root p,html body html body #fks-root li span,html body html body #fks-root dd{text-wrap:pretty}
-html body html body #fks-root h1 .dce-hl,html body html body #fks-root h2 .dce-hl{white-space:nowrap}
+html body #fks-root h1,html body #fks-root h2,html body #fks-root h3{text-wrap:balance}
+html body #fks-root p,html body #fks-root li span,html body #fks-root dd{text-wrap:pretty}
+html body #fks-root h1 .dce-hl,html body #fks-root h2 .dce-hl{white-space:nowrap}
 /* Einheitliche Haken überall: gefüllter Kreis */
-html body html body #fks-root .pro-usp svg,html body html body #fks-root .final-usp svg{width:22px;height:22px;flex:0 0 22px;padding:5px;border-radius:50%;background:var(--blue)!important;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;fill:none;box-shadow:none!important}
-html body html body #fks-root .final-usp svg{background:#fff!important;stroke:var(--blue)}
-html body html body #fks-root .pro-usp li,html body html body #fks-root .final-usp li{gap:12px;align-items:center}
+html body #fks-root .pro-usp svg,html body #fks-root .final-usp svg{width:22px;height:22px;flex:0 0 22px;padding:5px;border-radius:50%;background:var(--blue)!important;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;fill:none;box-shadow:none!important}
+html body #fks-root .final-usp svg{background:#fff!important;stroke:var(--blue)}
+html body #fks-root .pro-usp li,html body #fks-root .final-usp li{gap:12px;align-items:center}
 /* Box-Überschriften einheitlich, Profi-Spalte breiter */
-html body html body #fks-root{--t3:clamp(28px,2.7vw,40px)}
-@media (min-width:981px){html body html body #fks-root .pro-box{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+html body #fks-root{--t3:clamp(28px,2.7vw,40px)}
+@media (min-width:981px){html body #fks-root .pro-box{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 /* Kleiner weißer Text auf Farbe: nicht zu dünn */
-html body html body #fks-root .pro-steps li span:not(.pro-n),html body html body #fks-root .final-copy p,html body html body #fks-root .use-panel p{font-weight:400}
-html body html body #fks-root .pro-steps li span:not(.pro-n){color:rgba(255,255,255,.88)}
-html body html body #fks-root .final-usp{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-@media (max-width:380px){html body html body #fks-root{--t1:36px;--t2:28px;--t3:27px}}
+html body #fks-root .pro-steps li span:not(.pro-n),html body #fks-root .final-copy p,html body #fks-root .use-panel p{font-weight:400}
+html body #fks-root .pro-steps li span:not(.pro-n){color:rgba(255,255,255,.88)}
+html body #fks-root .final-usp{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+@media (max-width:380px){html body #fks-root{--t1:36px;--t2:28px;--t3:27px}}
 
 /* ═══ APPLE-BÜHNE: Hero als Produktbühne, schlichte Icons, Fakten-Leiste ═══ */
 /* Hero-Aktionen */
@@ -298,9 +298,9 @@ html body #fks-root .hero-more:hover{text-decoration:underline;text-underline-of
   html body #fks-root .hero-in{grid-template-areas:"h h" "s s" "b b" "u u" "d c";padding:80px 32px 112px}
   html body #fks-root .hero-cta{grid-area:b}
   /* Haken als ruhige Kleinzeile unter den Aktionen */
-  html body html body #fks-root .hero-usp{display:flex!important;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 30px!important;max-width:none!important;margin:28px auto 88px!important}
-  html body html body #fks-root .hero-usp li{flex-direction:row;gap:8px;padding:0;border:0;font-size:14px;font-weight:500;color:#424a57;text-align:left}
-  html body html body #fks-root .hero-usp svg{width:18px;height:18px;flex:0 0 18px;padding:4px}
+  html body #fks-root .hero-usp{display:flex!important;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 30px!important;max-width:none!important;margin:28px auto 88px!important}
+  html body #fks-root .hero-usp li{flex-direction:row;gap:8px;padding:0;border:0;font-size:14px;font-weight:500;color:#424a57;text-align:left}
+  html body #fks-root .hero-usp svg{width:18px;height:18px;flex:0 0 18px;padding:4px}
   /* Produktbühne hinter Vorschau und Fragebogen */
   html body #fks-root .hero-in::after{content:"";grid-row:5;grid-column:1/-1;margin:-56px -48px;align-self:stretch;border-radius:40px;background:#F3F6F9;z-index:0;pointer-events:none}
   html body #fks-root .doc-stage,html body #fks-root .hero-card{z-index:1}
@@ -312,26 +312,26 @@ html body #fks-root .hero-more:hover{text-decoration:underline;text-underline-of
   html body #fks-root .hero-usp{order:3}
 }
 /* Schlichte Linien-Icons statt bunter Quadrate */
-html body html body #fks-root .fx-ic{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;border-radius:0!important;margin:0 0 14px!important;display:block}
-html body html body #fks-root .fx-ic svg{width:32px!important;height:32px!important;stroke:var(--blue)!important;stroke-width:1.6!important}
+html body #fks-root .fx-ic{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;border-radius:0!important;margin:0 0 14px!important;display:block}
+html body #fks-root .fx-ic svg{width:32px!important;height:32px!important;stroke:var(--blue)!important;stroke-width:1.6!important}
 /* Fakten: luftige Leiste mit Trennlinien */
-html body html body #fks-root .facts-in li{background:transparent!important;border-radius:0;display:block;padding:8px 32px 8px;border-left:1px solid #E3E8EE}
-html body html body #fks-root .facts-in li:first-child{border-left:0}
-html body html body #fks-root .facts-in li b{display:block;margin-bottom:6px}
-html body html body #fks-root .facts-in li:hover{background:transparent!important;transform:none!important}
-@media (max-width:980px){html body html body #fks-root .facts-in li{padding:20px 16px;border-left:0}}
+html body #fks-root .facts-in li{background:transparent!important;border-radius:0;display:block;padding:8px 32px 8px;border-left:1px solid #E3E8EE}
+html body #fks-root .facts-in li:first-child{border-left:0}
+html body #fks-root .facts-in li b{display:block;margin-bottom:6px}
+html body #fks-root .facts-in li:hover{background:transparent!important;transform:none!important}
+@media (max-width:980px){html body #fks-root .facts-in li{padding:20px 16px;border-left:0}}
 /* Vorteile: Kacheln ruhig, Icon als Linie */
-html body html body #fks-root .feat-grid li .fx-ic{margin-bottom:6px!important}
+html body #fks-root .feat-grid li .fx-ic{margin-bottom:6px!important}
 /* Abschluss-Überschrift: sauber in drei Zeilen */
-html body html body #fks-root .final-copy h2{max-width:10.6em;text-wrap:wrap}
-html body html body #fks-root .final-copy h2 .nw{white-space:normal}
+html body #fks-root .final-copy h2{max-width:10.6em;text-wrap:wrap}
+html body #fks-root .final-copy h2 .nw{white-space:normal}
 @media (min-width:981px) and (max-width:1180px){html body #fks-root .hero-in::after{margin:-40px -16px}}
 
 /* ═══ SF-SYMBOLS-STIL: gefüllte, gerundete Icons ═══ */
-html body html body #fks-root .fx-ic svg.sfi{width:40px!important;height:40px!important;fill:var(--blue)!important;stroke:none!important}
-html body html body #fks-root .fx-ic{margin:0 0 16px!important;line-height:0}
-html body html body #fks-root .feat-grid .fx-ic svg.sfi{width:48px!important;height:48px!important}
-html body html body #fks-root .feat-grid .fx-ic{margin-bottom:18px!important}
+html body #fks-root .fx-ic svg.sfi{width:40px!important;height:40px!important;fill:var(--blue)!important;stroke:none!important}
+html body #fks-root .fx-ic{margin:0 0 16px!important;line-height:0}
+html body #fks-root .feat-grid .fx-ic svg.sfi{width:48px!important;height:48px!important}
+html body #fks-root .feat-grid .fx-ic{margin-bottom:18px!important}
 
 
 /* MOBILE-VIEWPORT-FIX: App bleibt im Handy-Viewport verankert.
