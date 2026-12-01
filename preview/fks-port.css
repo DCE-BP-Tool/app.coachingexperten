@@ -509,3 +509,4 @@ html body #fks-root .pro-p,html body #fks-root .final-copy p,html body #fks-root
 html body #fks-root .pro-usp li,html body #fks-root .final-usp li{font-size:15px!important;font-weight:500!important}
 html body #fks-root .final h2,html body #fks-root .pro-h,html body #fks-root .sec-h,html body #fks-root .use-h,html body #fks-root .hero-h1{-webkit-hyphens:none!important;hyphens:none!important}
 html body #fks-root h1 *,html body #fks-root h2 *,html body #fks-root h3 *{-webkit-hyphens:none!important;hyphens:none!important}
+@media (max-width:980px){html body #fks-root .contents-copy,html body #fks-root .contents-copy p,html body #fks-root .contents-copy .sec-p{text-align:center!important;margin-left:auto!important;margin-right:auto!important}}
