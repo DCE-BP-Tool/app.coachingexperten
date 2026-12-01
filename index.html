@@ -1907,6 +1907,27 @@ html body #appView .hdr-dropdown button[onclick^="saveAll()"],html body #appView
 html body #appView .efoot .save-row{display:none!important}
 html body #appView .pv-dl{display:none!important}
 }
+/* Formulare Gründer/Team: Beschriftung über dem Feld, Felder volle Breite */
+html body #appView .fin-card .fin-row{display:grid!important;grid-template-columns:1fr!important;gap:6px!important;padding:8px 0!important;border:0!important;position:relative!important;flex-wrap:nowrap!important}
+html body #appView .fin-card .fin-row label{font-size:13.5px!important;font-weight:500!important;color:#252A3A!important;flex:none!important}
+html body #appView .fin-card .fin-row .fin-input{width:100%!important;max-width:none!important;min-width:0!important;flex:none!important;margin:0!important;height:44px!important;font-size:15px!important;padding:0 14px!important;text-align:left!important}
+html body #appView .fin-card .fin-row select.fin-input{padding:0 36px 0 14px!important;background-position:right 14px center!important}
+html body #appView .fin-card .fin-row .fin-unit{position:absolute!important;right:14px!important;bottom:20px!important;color:#6E6E73!important;font-size:14px!important;pointer-events:none}
+html body #appView .fin-card .fin-row:has(.fin-unit) .fin-input{padding-right:34px!important}
+html body #appView input[type=number]::-webkit-outer-spin-button,html body #appView input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+html body #appView input[type=number]{-moz-appearance:textfield}
+html body #appView .fblock .fin-grid,html body #appView .fin-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+@media(min-width:701px){html body #appView .fin-grid>.fin-card{display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:20px!important;align-items:end}
+html body #appView .fin-grid>.fin-card .fin-card-title{grid-column:1/-1}}
+html body #appView .fin-grid>.fin-card .fin-row :is(input,select).fin-input{height:44px!important;min-height:44px!important;box-sizing:border-box!important;line-height:normal!important}
+html body #appView .fin-grid>.fin-card{align-items:start!important}
+html body #appView #gr_geburt_de[aria-invalid=true]{border-color:#C0392B!important}
+/* Verlaufs-Überschriften: Unterlängen (g, p, y) nicht abschneiden */
+html body #appView .eheading,html body #appView .fz-head h2{line-height:1.25!important;padding:.04em 0 .22em!important;margin-bottom:0!important;overflow:visible!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* Buttons im Finanzteil wie unten Zurück/Weiter */
+html body #appView .fz-foot .btn{height:46px!important;border-radius:999px!important;padding:0 26px!important;font-size:15px!important;font-weight:500!important;box-shadow:none!important}
+html body #appView .fz-foot .btn-primary{background:#1881B0!important;border:1px solid #1881B0!important;color:#fff!important}
+html body #appView .fz-foot .btn-ghost,html body #appView .fz-foot .btn:not(.btn-primary){background:#fff!important;border:1px solid #D2D2D7!important;color:#252A3A!important}
 /* Umschalter wie im Kontakt-Pop-up (Herr/Frau) */
 html body #appView .pq-seg,html body #appView .fz-pills,html body #authView .use-tabs{background:#fff!important;border:1px solid #C9CDD3!important;border-radius:999px!important;padding:3px!important;gap:4px!important;box-shadow:none!important}
 html body #appView .pq-seg button,html body #appView .fz-pill,html body #authView .use-tab{border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:#252A3A!important;font-family:Poppins,system-ui,sans-serif!important;font-weight:500!important;transition:background .2s,color .2s,box-shadow .2s}
@@ -3348,7 +3369,7 @@ function buildGründer(panel) {
           <div class="fin-card-title">Name & Geburt</div>
           <div class="fin-row"><label>Vorname</label><input class="fin-input" id="gr_vorname" placeholder="Max" value="${esc(s.gr_vorname)}"></div>
           <div class="fin-row"><label>Nachname</label><input class="fin-input" id="gr_nachname" placeholder="Mustermann" value="${esc(s.gr_nachname)}"></div>
-          <div class="fin-row"><label>Geburtsdatum</label><input class="fin-input" id="gr_geburt" type="date" value="${esc(s.gr_geburt)}"></div>
+          <div class="fin-row"><label>Geburtsdatum</label><input class="fin-input" id="gr_geburt_de" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="TT.MM.JJJJ" value="${esc(dceIsoToDe(s.gr_geburt))}" oninput="dceGebInput(this)"><input type="hidden" id="gr_geburt" value="${esc(s.gr_geburt)}"></div>
           <div class="fin-row"><label>Geburtsort</label><input class="fin-input" id="gr_geburtsort" placeholder="Berlin" value="${esc(s.gr_geburtsort)}"></div>
           <div class="fin-row"><label>Staatsangehörigkeit</label><input class="fin-input" id="gr_staats" placeholder="deutsch" value="${esc(s.gr_staats)}"></div>
           <div class="fin-row"><label>Familienstand</label>
@@ -4678,6 +4699,19 @@ function onLogoUpload(inp){
     window._savedData.logo=url; renderLogoBox(); scheduleSave();
   };img.src=rd.result;};
   rd.readAsDataURL(f);
+}
+/* Geburtsdatum deutsch eingeben (TT.MM.JJJJ), intern weiter als JJJJ-MM-TT speichern */
+function dceIsoToDe(v){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||''); return m?m[3]+'.'+m[2]+'.'+m[1]:''; }
+function dceGebInput(el){
+  let d=el.value.replace(/\D/g,'').slice(0,8), o=d;
+  if(d.length>4) o=d.slice(0,2)+'.'+d.slice(2,4)+'.'+d.slice(4); else if(d.length>2) o=d.slice(0,2)+'.'+d.slice(2);
+  if(o!==el.value) el.value=o;
+  const h=document.getElementById('gr_geburt'); if(!h) return;
+  let iso='';
+  if(d.length===8){ const dd=+d.slice(0,2), mm=+d.slice(2,4), yy=+d.slice(4); const t=new Date(yy,mm-1,dd);
+    if(t.getFullYear()===yy&&t.getMonth()===mm-1&&t.getDate()===dd&&yy>1900&&t<=new Date()) iso=d.slice(4)+'-'+d.slice(2,4)+'-'+d.slice(0,2); }
+  el.setAttribute('aria-invalid', d.length===8&&!iso?'true':'false');
+  h.value=iso; if(window._savedData) window._savedData.gr_geburt=iso;
 }
 function removeLogo(){delete window._savedData.logo;window._savedData.logo='';renderLogoBox();scheduleSave();}
 /* Abmelden: erst sichern, dann abmelden, zurück zur Startseite */
