@@ -2834,6 +2834,21 @@ async function doLogin() {
 
 /* Bestehende Sitzung beim Laden wiederherstellen */
 window._onAuth = async function(user){
+  /* Sitzung im laufenden Tool beendet (z. B. in einem anderen Tab abgemeldet): nicht stumm weiterarbeiten lassen */
+  if(!user && window._appLaunched && !window._loggingOut && !/[?&]demo=1\b/.test(location.search)){
+    window._dirty=false; window._appLaunched=false;
+    try{ localStorage.removeItem('dce_bp_sess'); }catch(e){}
+    try{ showToast('Du wurdest abgemeldet. Bitte melde Dich erneut an.'); }catch(e){}
+    setTimeout(function(){ location.replace(location.origin+location.pathname); },1600);
+    return;
+  }
+  /* In einem anderen Tab mit einem anderen Konto angemeldet: diesen Tab neu laden, damit nichts ins falsche Konto läuft */
+  if(user && window._appLaunched && window._currentUser && window._currentUser.uid && user.uid!==window._currentUser.uid && !/[?&]demo=1\b/.test(location.search)){
+    window._dirty=false; window._appLaunched=false;
+    try{ showToast('Du hast Dich in einem anderen Tab mit einem anderen Konto angemeldet.'); }catch(e){}
+    setTimeout(function(){ location.replace(location.origin+location.pathname); },1600);
+    return;
+  }
   if(window._authBusy || window._appLaunched || window._resetCode || window._linkMode) return;
   if(!user){ bootLoader(false); try{localStorage.removeItem('dce_bp_sess');}catch(e){} return; }
   bootLoader(true);
@@ -4667,6 +4682,7 @@ function onLogoUpload(inp){
 function removeLogo(){delete window._savedData.logo;window._savedData.logo='';renderLogoBox();scheduleSave();}
 /* Abmelden: erst sichern, dann abmelden, zurück zur Startseite */
 async function doLogout(){
+  window._loggingOut=true;
   try{ if(window._currentUser) await saveAll(true); }catch(e){}
   try{ localStorage.removeItem('dce_bp_sess'); }catch(e){}
   try{ if(window._fbFn&&window._fbFn.signOut) await window._fbFn.signOut(); }catch(e){}
