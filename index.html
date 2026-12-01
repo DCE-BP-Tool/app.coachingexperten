@@ -1898,6 +1898,16 @@ html body #authView .feat-grid .fx-ic{margin-bottom:18px!important}
           <button class="link-btn" id="resetBtn" onclick="doResetPassword()">Passwort vergessen?</button>
           <div class="alt-link">Noch kein Konto? <a href="#" onclick="showPanel('panelOnboard');return false">Businessplan kostenlos starten</a></div>
         </div>
+        <!-- NEUES PASSWORT -->
+        <div id="panelReset" style="display:none">
+          <div class="card-kicker">Passwort vergessen</div><h2 class="card-h">Neues Passwort festlegen</h2>
+          <p class="start-sub" id="resetSub">Leg ein neues Passwort für Dein Konto fest.</p>
+          <div class="fg"><label class="fl" for="resetPw">Neues Passwort (mind. 6 Zeichen)</label><input class="fi" id="resetPw" type="password" placeholder="••••••••" autocomplete="new-password"></div>
+          <div class="fg"><label class="fl" for="resetPw2">Neues Passwort wiederholen</label><input class="fi" id="resetPw2" type="password" placeholder="••••••••" autocomplete="new-password" onkeydown="if(event.key==='Enter')doSetNewPassword()"></div>
+          <div id="resetErr" class="err-msg" role="alert"></div>
+          <button class="btn btn-primary btn-block" id="resetSaveBtn" onclick="doSetNewPassword()">Passwort speichern &amp; anmelden</button>
+          <div class="alt-link">Doch wieder eingefallen? <a href="#" onclick="showPanel('panelLogin');return false">Zur Anmeldung</a></div>
+        </div>
         </div>
       </div>
     </section>
@@ -2333,6 +2343,8 @@ window._currentUser = null;
         signInWithEmailAndPassword:     (a,e,p) => auth.signInWithEmailAndPassword(e,p),
         signOut:                        ()      => auth.signOut(),
         sendPasswordResetEmail:         (a,e)   => auth.sendPasswordResetEmail(e),
+        verifyPasswordResetCode:        (c)     => auth.verifyPasswordResetCode(c),
+        confirmPasswordReset:           (c,p)   => auth.confirmPasswordReset(c,p),
         signInWithGoogle:               ()      => { const provider = new firebase.auth.GoogleAuthProvider(); return auth.signInWithPopup(provider); },
         doc:    (db,col,id) => db.collection(col).doc(id),
         setDoc: (ref,data)  => ref.set(data,{merge:true}),
@@ -2487,7 +2499,7 @@ function guestHasAnswers(){return !!(obPurpose||document.getElementById('obCompa
 ═══════════════════════ */
 function showPanel(id) {
   if(id==='panelReg'){ showPanel('panelOnboard'); obNext(4); return; }
-  ['panelOnboard','panelLogin'].forEach(p => {
+  ['panelOnboard','panelLogin','panelReset'].forEach(p => {
     document.getElementById(p).style.display = p === id ? 'block' : 'none';
   });
   const tl=document.getElementById('topLogin');
@@ -2535,7 +2547,7 @@ async function doGoogleSignIn() {
   } catch(e) {
     if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') { /* abgebrochen */ }
     else if (e.code === 'auth/popup-blocked') showToast('Bitte erlaube Pop-ups für die Google-Anmeldung.');
-    else showToast('Google-Anmeldung fehlgeschlagen: '+(e.message||e.code));
+    else showToast('Die Anmeldung mit Google hat nicht geklappt. Bitte versuch es noch einmal.');
   } finally { window._authBusy=false; }
 }
 
@@ -2567,7 +2579,7 @@ async function doRegister() {
                 e.code==='auth/invalid-email'?'Ungültige E-Mail-Adresse.':
                 e.code==='auth/weak-password'?'Dein Passwort ist zu schwach (mind. 6 Zeichen).':
                 e.code==='auth/network-request-failed'?'Keine Internetverbindung. Bitte versuche es erneut.':
-                'Fehler: '+(e.message||e.code);
+                'Das hat leider nicht geklappt. Bitte versuch es noch einmal.';
     showErr(err,msg);
   } finally { busy(btn,false); window._authBusy=false; }
 }
@@ -2599,7 +2611,7 @@ async function doLogin() {
 
 /* Bestehende Sitzung beim Laden wiederherstellen */
 window._onAuth = async function(user){
-  if(window._authBusy || window._appLaunched) return;
+  if(window._authBusy || window._appLaunched || window._resetCode) return;
   if(!user){ bootLoader(false); try{localStorage.removeItem('dce_bp_sess');}catch(e){} return; }
   bootLoader(true);
   await afterSignIn(user);
@@ -2610,43 +2622,86 @@ async function doResetPassword() {
   const email = document.getElementById('loginEmail').value.trim();
   const err   = document.getElementById('loginErr');
   if (!email) {
-    showErr(err,'Bitte zuerst E-Mail-Adresse eingeben.');
+    showErr(err,'Bitte gib zuerst Deine E-Mail-Adresse ein.');
     return;
   }
   err.style.display='none';
-  if (!window._firebaseReady) {
-    showErr(err,'Die Verbindung wird aufgebaut. Bitte warte kurz und versuch es noch einmal.');
-    return;
-  }
-  // Button deaktivieren während Anfrage läuft
-  const btn = document.querySelector('button[onclick="doResetPassword()"]');
-  if(btn) { btn.disabled=true; btn.textContent='Wird gesendet…'; }
+  const btn = document.getElementById('resetBtn');
+  if(btn) { btn.disabled=true; btn.textContent='Wird gesendet …'; }
   try {
-    await window._fbFn.sendPasswordResetEmail(window._fbAuth, email);
-    err.style.display='block';
-    err.style.color='#1a6b3c';
-    err.style.background='rgba(26,107,60,0.08)';
-    err.style.borderColor='#1a6b3c';
-    err.textContent='✓ Reset-E-Mail gesendet! Bitte Postfach prüfen (auch Spam-Ordner).';
+    const r = await fetch('https://die-coachingexperten.de/wp-json/dce/v1/passwort-vergessen', {
+      method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({email})
+    });
+    let data = {}; try { data = await r.json(); } catch(x) {}
+    if (r.ok && data.ok) {
+      err.style.display='block';
+      err.style.color='#1a6b3c';
+      err.style.background='rgba(26,107,60,0.08)';
+      err.style.borderColor='#1a6b3c';
+      err.textContent='✓ Wenn zu dieser Adresse ein Konto besteht, ist die E-Mail unterwegs. Schau bitte auch im Spam-Ordner nach.';
+    } else if (data.error==='email') {
+      showErr(err,'Bitte gib eine gültige E-Mail-Adresse ein.');
+    } else if (data.error==='limit' || r.status===429) {
+      showErr(err,'Zu viele Anfragen. Bitte versuch es in einer Stunde noch einmal.');
+    } else {
+      showErr(err,'Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal oder schreib uns an info@die-coachingexperten.de.');
+    }
   } catch(e) {
-    const codes = {
-      'auth/user-not-found':    'Diese E-Mail ist nicht registriert.',
-      'auth/invalid-email':     'Ungültige E-Mail-Adresse.',
-      'auth/too-many-requests': 'Zu viele Versuche. Bitte versuch es später noch einmal.',
-      'auth/invalid-credential':'Diese E-Mail ist nicht registriert.',
-    };
-    showErr(err, codes[e.code] || 'Fehler: '+e.message);
+    showErr(err,'Keine Verbindung. Bitte prüf Deine Internetverbindung und versuch es noch einmal.');
   } finally {
-    if(btn) { btn.disabled=false; btn.textContent='Passwort zurücksetzen'; }
+    if(btn) { btn.disabled=false; btn.textContent='Passwort vergessen?'; }
   }
 }
 
-async function doLogout() {
-  if (window._fbAuth && window._fbFn) {
-    try { await window._fbFn.signOut(window._fbAuth); } catch(e){}
+/* Link aus der E-Mail: ?modus=passwort&code=… */
+window._resetCode = null;
+async function initPasswordReset(){
+  const q = new URLSearchParams(location.search);
+  if (q.get('modus')!=='passwort' || !q.get('code')) return;
+  window._resetCode = q.get('code');
+  try{ localStorage.removeItem('dce_bp_sess'); }catch(e){}
+  showPanel('panelReset');
+  setTimeout(()=>{ const pr=document.getElementById('panelReset'); if(pr) pr.scrollIntoView({block:'center'}); },300);
+  const sub = document.getElementById('resetSub');
+  const err = document.getElementById('resetErr');
+  const ok = await waitForFirebase(8000);
+  if(!ok){ showErr(err,'Verbindung zum Server fehlgeschlagen. Bitte lade die Seite neu.'); return; }
+  try{
+    const email = await window._fbFn.verifyPasswordResetCode(window._resetCode);
+    window._resetEmail = email;
+    sub.textContent = 'Leg ein neues Passwort für ' + email + ' fest.';
+  }catch(e){
+    window._resetCode = null;
+    sub.textContent = 'Dieser Link ist abgelaufen oder wurde schon benutzt.';
+    showErr(err,'Fordere über „Passwort vergessen?“ einfach einen neuen Link an.');
+    document.getElementById('resetSaveBtn').style.display='none';
   }
-  try{localStorage.removeItem('dce_bp_sess');}catch(e){}
-  window.location.reload();
+}
+
+async function doSetNewPassword(){
+  const pw  = document.getElementById('resetPw').value;
+  const pw2 = document.getElementById('resetPw2').value;
+  const err = document.getElementById('resetErr');
+  const btn = document.getElementById('resetSaveBtn');
+  if(!window._resetCode){ showErr(err,'Dieser Link ist abgelaufen. Bitte fordere einen neuen an.'); return; }
+  if(pw.length<6){ showErr(err,'Dein Passwort braucht mindestens 6 Zeichen.'); return; }
+  if(pw!==pw2){ showErr(err,'Die beiden Passwörter stimmen nicht überein.'); return; }
+  err.style.display='none';
+  busy(btn,true,'Wird gespeichert …');
+  window._authBusy=true;
+  try{
+    await window._fbFn.confirmPasswordReset(window._resetCode, pw);
+    window._resetCode = null;
+    history.replaceState(null,'',location.pathname);
+    const cred = await window._fbFn.signInWithEmailAndPassword(window._fbAuth, window._resetEmail, pw);
+    await afterSignIn(cred.user||cred);
+  }catch(e){
+    const msg = e.code==='auth/weak-password'?'Dein Passwort ist zu schwach (mind. 6 Zeichen).':
+                e.code==='auth/expired-action-code'||e.code==='auth/invalid-action-code'?'Dieser Link ist abgelaufen. Bitte fordere über „Passwort vergessen?“ einen neuen an.':
+                e.code==='auth/network-request-failed'?'Keine Internetverbindung. Bitte versuch es erneut.':
+                'Das hat leider nicht geklappt. Bitte versuch es noch einmal.';
+    showErr(err,msg);
+  } finally { busy(btn,false); window._authBusy=false; }
 }
 
 function showErr(el,msg){el.textContent=msg;el.style.display='block';}
@@ -4530,6 +4585,7 @@ Gesendet über das DCE Businessplan-Tool`
 /* ═══ START ═══ */
 (function initStart(){
   const g=guestLoad(); obPreview();
+  initPasswordReset();
   if(g && g.step>1 && g.step<=4) obNext(g.step);
   let hasSess=false; try{hasSess=localStorage.getItem('dce_bp_sess')==='1';}catch(e){}
   if(hasSess){ bootLoader(true); setTimeout(()=>{ if(!window._appLaunched) bootLoader(false); },7000); }
