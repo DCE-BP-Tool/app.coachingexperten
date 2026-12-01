@@ -1799,7 +1799,6 @@ html body #appView .fz-kpi{background:transparent!important;box-shadow:none!impo
 html body #appView .fz-kpi+.fz-kpi{border-left:1px solid rgba(255,255,255,.14)!important}
 html body #appView .fz-kpi b{color:#fff!important;font-size:24px!important;font-weight:600!important;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 html body #appView .fz-kpi span{color:rgba(255,255,255,.75)!important;font-size:13px!important}
-html body #appView .fz-nav{background:var(--bg)!important;margin:20px 0 8px!important;padding:10px 0!important;box-shadow:0 -8px 0 var(--bg)!important;border:0!important;top:0!important}
 html body #appView .fz-head{margin:28px 4px 14px!important}
 html body #appView .fz-step{font-size:13px!important;font-weight:500!important}
 html body #appView .fz-head h2{font-size:30px!important;font-weight:600!important;letter-spacing:-.7px!important}
@@ -1812,8 +1811,6 @@ html body #appView .fz-row>span:first-child{font-size:15px!important;font-weight
 html body #appView .fz-in{height:42px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:#fff!important;font:400 15px Poppins,system-ui,sans-serif!important;color:var(--ink)!important;text-align:right;font-variant-numeric:tabular-nums;box-shadow:none!important;transition:border-color .15s,box-shadow .15s}
 html body #appView .fz-in.sel,html body #appView .fz-in.date{text-align:left;-webkit-appearance:none;appearance:none;padding:0 38px 0 14px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236E6E73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center!important}
 html body #appView .fz-in.date::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
-html body #appView .fz-inw{position:relative!important;display:inline-flex!important;align-items:center;width:170px!important;flex:none!important;margin-left:auto}
-html body #appView .fz-inw .fz-in{width:170px!important;padding:0 34px 0 14px!important}
 html body #appView .fz-u{position:absolute!important;right:14px;top:50%;transform:translateY(-50%);margin:0!important;color:var(--ink2)!important;font-size:14px;pointer-events:none}
 html body #appView .fz-total{border-radius:14px!important}
 
@@ -1827,7 +1824,6 @@ html body #appView .mnav .si.active .si-num{background:var(--blue)!important}
 html body #appView .hdr-hamburger{border:0!important;background:transparent!important}
 @media(max-width:900px){
 html body #appView .fz-in.sel,html body #appView .fz-in.date{width:160px!important;padding:0 30px 0 12px!important;background-position:right 10px center!important;font-size:14.5px!important}
-html body #appView .fz-inw,html body #appView .fz-inw .fz-in{width:140px!important}
 html body #appView .fz-kpis::after{display:none}
 html body #appView .eheading{font-size:30px!important;letter-spacing:-.6px!important}
 html body #appView .edesc{font-size:16px!important}
@@ -1928,6 +1924,52 @@ html body #appView .eheading,html body #appView .fz-head h2{line-height:1.25!imp
 html body #appView .fz-foot .btn{height:46px!important;border-radius:999px!important;padding:0 26px!important;font-size:15px!important;font-weight:500!important;box-shadow:none!important}
 html body #appView .fz-foot .btn-primary{background:#1881B0!important;border:1px solid #1881B0!important;color:#fff!important}
 html body #appView .fz-foot .btn-ghost,html body #appView .fz-foot .btn:not(.btn-primary){background:#fff!important;border:1px solid #D2D2D7!important;color:#252A3A!important}
+/* Kennzahlen-Box Finanzen: Beschriftung oben, große Zahl, Minus gut sichtbar */
+html body #appView .fz-kpis{padding:6px!important;margin-bottom:8px!important}
+html body #appView .fz-prog{margin-top:14px}
+html body #appView .fz-nav{margin-top:0!important;padding-top:8px!important;top:4px!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html body #appView .fz-pills{transition:box-shadow .2s}
+html body #appView .fz-nav.stuck .fz-pills{box-shadow:0 4px 14px rgba(37,42,58,.12)!important}
+html body #appView .fz-kpis::after{right:-14px!important;top:-34px!important;bottom:auto!important;font-size:130px!important;color:rgba(255,255,255,.06)!important}
+html body #appView .fz-kpi{padding:18px 18px!important;align-items:stretch!important;min-width:0}
+html body #appView .fz-kpi .fx-ic,html body #appView .fz-kpi>svg,html body #appView .fz-kpi>span:first-child:not(:only-child){display:none!important}
+html body #appView .fz-kpi>div{display:flex!important;flex-direction:column-reverse!important;gap:6px!important;min-width:0;position:relative;z-index:1}
+html body #appView .fz-kpi span{font-size:12.5px!important;letter-spacing:-.1px;font-weight:500!important;color:rgba(255,255,255,.72)!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;line-height:1.3!important}
+html body #appView .fz-kpi b{font-size:26px!important;line-height:1.15!important;margin:0!important;white-space:nowrap!important}
+html body #appView .fz-kpi b.neg{color:#FFB3A3!important}
+/* Fortschrittsleiste der Finanz-Schritte */
+html body #appView .fz-bar{display:block!important;height:6px!important;border-radius:99px!important;background:#E2E8EE!important;margin:4px 2px 12px!important;overflow:hidden!important}
+html body #appView .fz-bar span{border-radius:99px!important;background:linear-gradient(90deg,#1881B0,#4FB3E6 60%,#FFB430)!important}
+@media(max-width:900px){html body #appView .fz-kpi{padding:14px 16px!important}html body #appView .fz-kpi b{font-size:21px!important}html body #appView .fz-kpi span{font-size:12px!important}}
+html body #appView .fz-barlbl{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 8px;font-size:13px;color:#6E6E73}
+html body #appView .fz-barlbl b{font-weight:600;color:#1881B0;font-variant-numeric:tabular-nums}
+html body #appView .fz-bar{margin:0 2px 16px!important}
+html body #appView .fz-nav{padding-bottom:14px!important;margin-bottom:12px!important}
+/* Eingabefelder im Finanzteil: feste Breite nur in einfachen Listen, sonst Spalte füllen */
+html body #appView .fz-inw{position:relative!important;display:inline-flex!important;align-items:center;min-width:0}
+html body #appView .fz-inw .fz-in{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+html body #appView .fz-inw{gap:6px}html body #appView .fz-inw .fz-u{position:static!important;transform:none!important;margin:0!important;flex:none;white-space:nowrap;color:#6E6E73!important;font-size:13.5px!important}html body #appView .fz-inw .fz-u:empty{display:none}html body #appView .fz-inw .fz-in{flex:1 1 auto;padding:0 12px!important}html body #appView .fz-in[data-k*=name]{text-align:left!important}
+html body #appView .fz-card>.fz-list>.fz-row .fz-inw{width:170px!important;flex:none!important;margin-left:auto}
+@media(max-width:600px){html body #appView .fz-card>.fz-list>.fz-row .fz-inw{width:140px!important}}
+html body #appView .fz-tool .fz-row{display:grid!important;grid-template-columns:minmax(0,1fr) 124px!important;gap:12px!important;align-items:center!important}
+html body #appView .fz-tool .fz-row>span:first-child{white-space:normal!important;overflow:visible!important;font-size:14px!important;line-height:1.35!important}
+html body #appView .fz-tool .fz-row .fz-inw{width:124px!important;margin:0!important}
+html body #appView .fz-it td .fz-inw{width:100%!important}
+html body #appView .fz-it td .fz-in,html body #appView .fz-it.k td .fz-in,html body #appView .fz-it td .fz-inw.sm .fz-in{width:100%!important}
+html body #appView .fz-it td{min-width:118px}
+html body #appView .fz-it tbody th{min-width:110px!important}
+html body #appView .fz-it td .fz-in{min-width:96px!important}
+html body #appView .fz-it td .fz-inw.sm .fz-in,html body #appView .fz-it td .fz-in.sm2{min-width:64px!important}
+html body #appView .fz-tw{overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+html body #appView .fz-tool .fz-row>span:first-child{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+/* Tabellen im Finanzteil: Felder füllen die Spalte, nichts ragt rechts heraus */
+html body #appView .fz-it .fz-inw{width:100%!important;flex:1 1 auto!important;margin:0!important}
+html body #appView .fz-it .fz-inw .fz-in{width:100%!important;min-width:64px!important}
+html body #appView .fz-it.y3 th[scope=row]{width:34%!important}
+@media(max-width:600px){html body #appView .fz-it .fz-inw .fz-in{padding:0 22px 0 8px!important;font-size:14px!important;height:40px!important}html body #appView .fz-it th,html body #appView .fz-it td{padding-left:3px!important;padding-right:3px!important}html body #appView .fz-it.y3 th[scope=row]{width:30%!important;font-size:13px!important}}
+html body #appView #fz button.btn:not(.btn-primary):not(.fz-pill){border-radius:999px!important;background:#fff!important;border:1px solid #D2D2D7!important;color:#252A3A!important;box-shadow:none!important;font-weight:500!important;padding:0 18px!important;min-height:38px}
+/* Aktives Kapitel: gleiche Breite wie normal, damit nichts umbricht */
+html body #appView .si.active .si-name{font-weight:400!important;text-shadow:0 0 .4px currentColor,0 0 .4px currentColor;color:#1D1D1F!important}
 /* Umschalter wie im Kontakt-Pop-up (Herr/Frau) */
 html body #appView .pq-seg,html body #appView .fz-pills,html body #authView .use-tabs{background:#fff!important;border:1px solid #C9CDD3!important;border-radius:999px!important;padding:3px!important;gap:4px!important;box-shadow:none!important}
 html body #appView .pq-seg button,html body #appView .fz-pill,html body #authView .use-tab{border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:#252A3A!important;font-family:Poppins,system-ui,sans-serif!important;font-weight:500!important;transition:background .2s,color .2s,box-shadow .2s}
@@ -1958,7 +2000,7 @@ html body #appView .pq-seg button,html body #appView .fz-pill,html body #authVie
     <p class="cp-lead">Du hast Fragen zu Deinem Businessplan? Wir helfen Dir gern, kostenlos und unverbindlich.</p>
     <div class="cp-field"><label class="cp-label" for="cp_name">Name</label><input class="cp-input" id="cp_name" type="text" placeholder="Dein Name" autocomplete="name"></div>
     <div class="cp-field"><label class="cp-label" for="cp_email">E-Mail</label><input class="cp-input" id="cp_email" type="email" placeholder="deine@email.de" autocomplete="email"></div>
-    <div class="cp-field"><label class="cp-label" for="cp_tel">Telefon (optional)</label><input class="cp-input" id="cp_tel" type="tel" placeholder="+49 …" autocomplete="tel"></div>
+    <div class="cp-field"><label class="cp-label" for="cp_tel">Telefon</label><input class="cp-input" id="cp_tel" type="tel" placeholder="+49 …" autocomplete="tel" required></div>
     <div class="cp-field"><label class="cp-label" for="cp_thema">Thema</label>
       <select class="cp-input" id="cp_thema">
         <option value="">– bitte wählen –</option>
@@ -1972,9 +2014,8 @@ html body #appView .pq-seg button,html body #appView .fz-pill,html body #authVie
       </select></div>
     <div class="cp-field"><label class="cp-label" for="cp_msg">Deine Frage / Nachricht</label><textarea class="cp-input" id="cp_msg" rows="4" placeholder="Beschreibe kurz Dein Anliegen …"></textarea></div>
     <button class="btn btn-primary cp-btn" onclick="sendContact()">Anfrage senden</button>
-    <div class="cp-success" id="cp_success">Vielen Dank! Wir melden uns in der Regel innerhalb von 24 Stunden bei Dir.<br><br><strong>Die Coachingexperten</strong><br>Tel. 0176 84318695<br>info@die-coachingexperten.de</div>
+    <div class="cp-success" id="cp_success">Vielen Dank! Wir melden uns in der Regel innerhalb von 24 Stunden bei Dir.</div>
     <div class="cp-note"><strong>Gut zu wissen</strong>Mit einem <b>AVGS-Gutschein</b> der Agentur für Arbeit oder des Jobcenters sind Gründercoaching und Businessplan-Erstellung mit uns für Dich <b>kostenlos</b>. Frag uns einfach, wir prüfen Deine Fördermöglichkeit.</div>
-    <div class="cp-info">Tel. 0176 84318695<br>info@die-coachingexperten.de</div>
   </div>
 </aside>
 
@@ -3953,8 +3994,8 @@ function buildFinance(panel){
   if(window._fzStep===undefined) window._fzStep=0;
   panel.innerHTML=`<div class="fz" id="fz">
     <div class="fz-kpis" id="fzKpis"></div>
+    <div class="fz-prog"><div class="fz-barlbl"><span>Dein Finanzteil</span><b id="fzPct">0 % ausgefüllt</b></div><div class="fz-bar"><span id="fzBar"></span></div></div><div class="fz-sent" aria-hidden="true" style="height:0"></div>
     <nav class="fz-nav" aria-label="Schritte im Finanzteil">
-      <div class="fz-bar"><span id="fzBar"></span></div>
       <div class="fz-pills">${FZ_STEPS.map((st,i)=>`<button type="button" class="fz-pill" data-step="${i}"><b>${i<5?i+1:'✓'}</b><span>${st.t}</span></button>`).join('')}</div>
     </nav>
     <div id="fzBody"></div>
@@ -4010,7 +4051,7 @@ function fzRender(){
   const body=document.getElementById('fzBody'); if(!body) return;
   const st=window._fzStep;
   document.querySelectorAll('.fz-pill').forEach((p,i)=>{ p.classList.toggle('on',i===st); p.setAttribute('aria-current',i===st?'step':'false'); });
-  const bar=document.getElementById('fzBar'); if(bar) bar.style.width=((st+1)/6*100)+'%';
+  if(typeof fzPctUpd==='function') fzPctUpd();
   const html=[fzS1,fzS2,fzS3,fzS4,fzS5,fzS6][st]();
   const navB=`<div class="fz-foot">${st>0?`<button type="button" class="btn btn-ghost" data-act="prev">Zurück</button>`:'<span></span>'}${st<5?`<button type="button" class="btn btn-primary" data-act="next">Weiter: ${FZ_STEPS[st+1].t}</button>`:''}</div>`;
   body.innerHTML=`<div class="fz-head"><span class="fz-step">Schritt ${st+1} von 6</span><h2>${FZ_STEPS[st].t}</h2></div>`+html+navB;
@@ -4091,7 +4132,7 @@ function fzPersTool(){
 function fzAfaTool(){
   const lin=[...Array(10).keys()].map(i=>i+1);
   const row=(p,i)=>`<tr><th scope="row">${fzTxt(p+'_name'+i,'Wirtschaftsgut '+i,'Wirtschaftsgut '+i)}</th><td>${fzNum(p+'_w'+i)}</td><td>${fzNum(p+'_n'+i,{u:'Jahre'})}</td></tr>`;
-  const show=p=>{ let n=0; lin.forEach(i=>{ if(window._finData[p+'_w'+i]||window._finData[p+'_name'+i]) n=i; }); return Math.min(10,Math.max(3,n+1)); };
+  const show=p=>{ let n=0; lin.forEach(i=>{ if(window._finData[p+'_w'+i]||window._finData[p+'_name'+i]) n=i; }); return Math.min(10,Math.max(5,n+1)); };
   return `<div class="fz-note" data-o="afaCheck"></div><button type="button" class="btn btn-ghost btn-sm" data-act="afa-import">Anschaffungen aus Schritt 1 übernehmen</button>
   <h4 class="fz-sub">Lineare Abschreibung</h4><div class="fz-tw"><table class="fz-it"><thead><tr><th>Wirtschaftsgut</th><th>Anschaffung netto</th><th>Nutzungsdauer</th></tr></thead><tbody>${lin.slice(0,show('al')).map(i=>row('al',i)).join('')}</tbody></table></div>
   <details class="fz-more"><summary>Degressive Abschreibung und weitere AfA</summary>
@@ -4165,6 +4206,17 @@ function fzAusHtml(R){
 }
 
 /* ── Live-Werte ── */
+/* Fortschritt im Finanzteil: Anteil der ausgefüllten Schritte 1 bis 5 */
+function fzPctUpd(R){
+  try{ R=R||finCalc2(window._finData||{}); }catch(e){ return; }
+  const done=[R.vorGr>0,R.rev[0]>0,(R.persY[0]+R.sbaY[0]+R.matY[0])>0,R.ulY[0]>0,(R.ekSum+R.fkSum)>0].filter(Boolean).length;
+  const pct=Math.round(done/5*100);
+  const bar=document.getElementById('fzBar'); if(bar) bar.style.width=Math.max(pct,2)+'%';
+  const t=document.getElementById('fzPct'); if(t) t.textContent=pct+' % ausgefüllt';
+}
+/* Schritte-Leiste im Finanzteil: kleiner Schatten, sobald sie oben mitläuft */
+(function(){function chk(){var sc=document.getElementById('eScroll'),n=document.querySelector('#fz .fz-nav');if(!sc||!n)return;var pr=n.previousElementSibling;var st=!!pr&&n.getBoundingClientRect().top>pr.getBoundingClientRect().top+2;n.classList.toggle('stuck',st);}
+document.addEventListener('scroll',function(e){if(e.target&&e.target.id==='eScroll')chk();},true);})();
 function fzUpdate(){
   const fd=window._finData; const R=finCalc2(fd); const e=fzE;
   const k=document.getElementById('fzKpis');
@@ -4179,6 +4231,7 @@ function fzUpdate(){
   document.querySelectorAll('#fz [data-o]').forEach(el=>{ const v=O[el.dataset.o]; if(v!==undefined) el.textContent=v; });
   const a=document.getElementById('fzAus'); if(a) a.innerHTML=fzAusHtml(R);
   document.querySelectorAll('.fz-pill').forEach((p,i)=>{ const done=[R.vorGr>0,R.rev[0]>0,(R.persY[0]+R.sbaY[0]+R.matY[0])>0,R.ulY[0]>0,(R.ekSum+R.fkSum)>0,false][i]; p.classList.toggle('done',!!done); });
+  fzPctUpd(R);
 }
 /* ═══════════════════════
    PDF-EXPORT (Aufbau nach der Businessplan-Vorlage der Coachingexperten)
@@ -4934,7 +4987,8 @@ function sendContact() {
   const thema = document.getElementById('cp_thema').value;
   const msg   = document.getElementById('cp_msg').value.trim();
 
-  if(!name || !email) { alert('Bitte Name und E-Mail ausfüllen.'); return; }
+  if(!name || !email || !tel) { alert('Bitte Name, E-Mail und Telefon ausfüllen.'); return; }
+  if(tel.replace(/\D/g,'').length<6) { alert('Bitte gib eine gültige Telefonnummer ein.'); return; }
   if(!msg)            { alert('Bitte eine kurze Nachricht eingeben.'); return; }
 
   // Mailto-Fallback (funktioniert immer, kein Server nötig)
