@@ -579,12 +579,12 @@ html body #fks-root .rg-brief li b{display:block!important;font-size:17px!import
 /* Inhaltsübersicht am Desktop immer offen (auch nach Drehen/Größenänderung) */
 @media(min-width:1025px){html body #fks-root .rg-toc::details-content{content-visibility:visible!important;display:block!important;height:auto!important}}
 /* Mehr dunkelblaue Kacheln: Infobox, Seiten-Kasten "Unterlagen fertig?", zwei Kacheln bei "Woran ... hängen" */
-html body #fks-root :is(.rg-brief,.rg-cta,.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)){position:relative!important;overflow:hidden!important;isolation:isolate;border:0!important;box-shadow:none!important;background:radial-gradient(120% 80% at 100% 0%,#2a9fd4 0%,rgba(42,159,212,0) 60%),linear-gradient(165deg,#0d3550 0%,#14628a 55%,#1881B0 100%)!important;color:#fff!important}
-html body #fks-root :is(.rg-brief,.rg-cta,.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4))::after{content:""!important;position:absolute!important;right:-34px;bottom:-34px;width:150px;height:150px;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) no-repeat left center/auto 150px;filter:brightness(0) invert(1);opacity:.09;transform:rotate(-8deg);pointer-events:none;z-index:-1;display:block!important}
-html body #fks-root :is(.rg-brief .rg-box-h,.rg-cta b,.feat-grid > li:nth-child(1) h3,.feat-grid > li:nth-child(4) h3){color:#fff!important}
-html body #fks-root :is(.rg-cta span,.feat-grid > li:nth-child(1) p,.feat-grid > li:nth-child(4) p){color:rgba(255,255,255,.82)!important}
-html body #fks-root :is(.feat-grid > li:nth-child(1) small,.feat-grid > li:nth-child(4) small){color:#9FD6F0!important;background:rgba(255,255,255,.12)!important;border-color:transparent!important}
-html body #fks-root :is(.rg-brief,.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)) .fx-ic svg.sfi{fill:#9FD6F0!important}
+html body #fks-root :is(.rg-brief,.rg-cta,.feat-grid > li:nth-child(1)){position:relative!important;overflow:hidden!important;isolation:isolate;border:0!important;box-shadow:none!important;background:radial-gradient(120% 80% at 100% 0%,#2a9fd4 0%,rgba(42,159,212,0) 60%),linear-gradient(165deg,#0d3550 0%,#14628a 55%,#1881B0 100%)!important;color:#fff!important}
+html body #fks-root :is(.rg-brief,.rg-cta,.feat-grid > li:nth-child(1))::after{content:""!important;position:absolute!important;right:-34px;bottom:-34px;width:150px;height:150px;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) no-repeat left center/auto 150px;filter:brightness(0) invert(1);opacity:.09;transform:rotate(-8deg);pointer-events:none;z-index:-1;display:block!important}
+html body #fks-root :is(.rg-brief .rg-box-h,.rg-cta b,.feat-grid > li:nth-child(1) h3){color:#fff!important}
+html body #fks-root :is(.rg-cta span,.feat-grid > li:nth-child(1) p){color:rgba(255,255,255,.82)!important}
+html body #fks-root :is(.feat-grid > li:nth-child(1) small){color:#9FD6F0!important;background:rgba(255,255,255,.12)!important;border-color:transparent!important}
+html body #fks-root :is(.rg-brief,.feat-grid > li:nth-child(1)) .fx-ic svg.sfi{fill:#9FD6F0!important}
 html body #fks-root .rg-brief li{background:rgba(255,255,255,.1)!important;color:rgba(255,255,255,.9)!important;backdrop-filter:blur(6px)}
 html body #fks-root .rg-brief li b{color:#9FD6F0!important}
 html body #fks-root .rg-cta .btn{background:#fff!important;color:#1881B0!important;border-color:#fff!important}
@@ -599,7 +599,7 @@ html body #fks-root .rg-brief li b{font-size:17px!important;margin:0!important;c
 @media(max-width:900px){html body #fks-root .rg-brief ul{grid-template-columns:1fr!important}}
 @media(max-width:767px){html body #fks-root .rg-brief{padding:24px 20px!important}html body #fks-root .rg-brief li{grid-template-columns:1fr!important;row-gap:2px!important;padding:14px 0!important;font-size:16px!important}}
 /* "Frage 12" als kleine Pille, nicht als Balken */
-html body #fks-root :is(.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)) small{display:inline-block!important;width:auto!important;align-self:flex-start!important;padding:4px 12px!important;border-radius:980px!important}
+html body #fks-root :is(.feat-grid > li:nth-child(1)) small{display:inline-block!important;width:auto!important;align-self:flex-start!important;padding:4px 12px!important;border-radius:980px!important}
 html body #fks-root .rg-box.rg-brief li > b:first-child{font-size:17px!important;line-height:1.5!important;letter-spacing:-.01em!important;color:#9FD6F0!important}
 @media(max-width:767px){html body #fks-root .rg-box.rg-brief li > b:first-child{font-size:16px!important}}
 html body #fks-root .rg-box.rg-brief > .fx-ic,html body #fks-root .rg-box.rg-brief > .rg-box-h{align-self:center!important;margin:0!important}
@@ -607,20 +607,20 @@ html body #fks-root .rg-box.rg-brief > .rg-box-h{color:#fff!important;line-heigh
 html body #fks-root .rg-box.rg-brief > .fx-ic{grid-row:1!important;grid-column:1!important}
 html body #fks-root .rg-box.rg-brief > .rg-box-h{grid-row:1!important;grid-column:2!important}
 /* In dunkelblauen Kacheln alles weiß: Schrift, Labels, Symbole */
-html body #fks-root :is(.rg-brief,.rg-cta,.facts-in > li:nth-child(4),.contents-facts > div:nth-child(3),.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)),
-html body #fks-root :is(.rg-brief,.rg-cta,.facts-in > li:nth-child(4),.contents-facts > div:nth-child(3),.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)) *:not(.btn),
+html body #fks-root :is(.rg-brief,.rg-cta,.facts-in > li:nth-child(4),.contents-facts > div:nth-child(3),.feat-grid > li:nth-child(1)),
+html body #fks-root :is(.rg-brief,.rg-cta,.facts-in > li:nth-child(4),.contents-facts > div:nth-child(3),.feat-grid > li:nth-child(1)) *:not(.btn),
 html body #fks-root .rg-box.rg-brief li > b:first-child{color:#fff!important}
-html body #fks-root :is(.rg-brief,.facts-in > li:nth-child(4),.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)) .fx-ic svg.sfi{fill:#fff!important}
-html body #fks-root :is(.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)) small{background:rgba(255,255,255,.16)!important}
+html body #fks-root :is(.rg-brief,.facts-in > li:nth-child(4),.feat-grid > li:nth-child(1)) .fx-ic svg.sfi{fill:#fff!important}
+html body #fks-root :is(.feat-grid > li:nth-child(1)) small{background:rgba(255,255,255,.16)!important}
 /* ALLE Kacheln dunkelblau mit weißer Schrift und Logo unten rechts */
-html body #fks-root :is(.contents-facts > div,.feat-grid > li,.rg-box,.rg-docs > li,.rg-cmp > div,.rg-cta,.ck-direct){position:relative!important;overflow:hidden!important;isolation:isolate;border:0!important;box-shadow:none!important;background:radial-gradient(120% 80% at 100% 0%,#2a9fd4 0%,rgba(42,159,212,0) 60%),linear-gradient(165deg,#0d3550 0%,#14628a 55%,#1881B0 100%)!important;color:#fff!important}
-html body #fks-root :is(.contents-facts > div,.feat-grid > li,.rg-box,.rg-docs > li,.rg-cmp > div,.rg-cta,.ck-direct)::after{content:""!important;position:absolute!important;right:-34px;bottom:-34px;width:150px;height:150px;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) no-repeat left center/auto 150px;filter:brightness(0) invert(1);opacity:.09;transform:rotate(-8deg);pointer-events:none;z-index:-1;display:block!important;border:0!important;border-radius:0!important;top:auto!important;left:auto!important}
-html body #fks-root :is(.contents-facts > div,.feat-grid > li,.rg-box,.rg-docs > li,.rg-cmp > div,.rg-cta,.ck-direct) *:not(.btn):not(.btn *):not(.rg-tag),
+html body #fks-root :is(.contents-facts > div:nth-child(3),.feat-grid > li:nth-child(1),.rg-brief,.rg-docs > li:nth-child(1),.rg-cmp > div:nth-child(1),.rg-cta){position:relative!important;overflow:hidden!important;isolation:isolate;border:0!important;box-shadow:none!important;background:radial-gradient(120% 80% at 100% 0%,#2a9fd4 0%,rgba(42,159,212,0) 60%),linear-gradient(165deg,#0d3550 0%,#14628a 55%,#1881B0 100%)!important;color:#fff!important}
+html body #fks-root :is(.contents-facts > div:nth-child(3),.feat-grid > li:nth-child(1),.rg-brief,.rg-docs > li:nth-child(1),.rg-cmp > div:nth-child(1),.rg-cta)::after{content:""!important;position:absolute!important;right:-34px;bottom:-34px;width:150px;height:150px;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) no-repeat left center/auto 150px;filter:brightness(0) invert(1);opacity:.09;transform:rotate(-8deg);pointer-events:none;z-index:-1;display:block!important;border:0!important;border-radius:0!important;top:auto!important;left:auto!important}
+html body #fks-root :is(.contents-facts > div:nth-child(3),.feat-grid > li:nth-child(1),.rg-brief,.rg-docs > li:nth-child(1),.rg-cmp > div:nth-child(1),.rg-cta) *:not(.btn):not(.btn *):not(.rg-tag),
 html body #fks-root .rg-box li > b:first-child{color:#fff!important}
-html body #fks-root :is(.contents-facts > div,.feat-grid > li,.rg-box,.rg-docs > li,.rg-cmp > div,.ck-direct) .fx-ic svg.sfi{fill:#fff!important}
-html body #fks-root :is(.contents-facts > div,.feat-grid > li,.rg-box,.rg-docs > li,.rg-cmp > div,.ck-direct) a:not(.btn){text-decoration-color:rgba(255,255,255,.5)!important}
-html body #fks-root .feat-grid > li small{display:inline-block!important;width:auto!important;align-self:flex-start!important;padding:4px 12px!important;border-radius:980px!important;background:rgba(255,255,255,.16)!important;border-color:transparent!important}
-html body #fks-root :is(.rg-cmp,.rg-docs) .rg-tag{background:#fff!important;color:#14628a!important}
-html body #fks-root :is(.rg-cta,.ck-direct) .btn{background:#fff!important;color:#1881B0!important;border-color:#fff!important}
-html body #fks-root .rg-cmp > div > span.rg-tag,html body #fks-root .rg-cmp > div > span.rg-tag.am{background:rgba(255,255,255,.16)!important;color:#fff!important;border:0!important}
-html body #fks-root .rg-cmp > div:is(:first-child,:last-child) > span.rg-tag{background:rgba(255,255,255,.16)!important;color:#fff!important}
+html body #fks-root :is(.contents-facts > div:nth-child(3),.feat-grid > li:nth-child(1),.rg-brief,.rg-docs > li:nth-child(1),.rg-cmp > div:nth-child(1)) .fx-ic svg.sfi{fill:#fff!important}
+html body #fks-root :is(.contents-facts > div:nth-child(3),.feat-grid > li:nth-child(1),.rg-brief,.rg-docs > li:nth-child(1),.rg-cmp > div:nth-child(1)) a:not(.btn){text-decoration-color:rgba(255,255,255,.5)!important}
+html body #fks-root .feat-grid > li:nth-child(1) small{display:inline-block!important;width:auto!important;align-self:flex-start!important;padding:4px 12px!important;border-radius:980px!important;background:rgba(255,255,255,.16)!important;border-color:transparent!important}
+
+html body #fks-root :is(.rg-cta) .btn{background:#fff!important;color:#1881B0!important;border-color:#fff!important}
+html body #fks-root .rg-cmp > div:nth-child(1) > span.rg-tag{background:rgba(255,255,255,.16)!important;color:#fff!important;border:0!important}
+html body #fks-root .rg-cmp > div:first-child > span.rg-tag{background:rgba(255,255,255,.16)!important;color:#fff!important}
