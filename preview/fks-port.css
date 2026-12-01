@@ -499,3 +499,7 @@ html body #fks-root .pro-copy{align-items:flex-start}
 html body #fks-root .pro-box::before,html body #fks-root .pro-box::after{display:none!important}
 html body #fks-root .pro-steps li:last-child .pro-n{background:#FFB430!important;color:#1a2535!important}
 html body #fks-root .pro-steps{position:relative;overflow:hidden!important}
+/* Handy: Überschriften ebenfalls ohne Trennung mitten im Wort */
+html body #fks-root .hero-h1,html body #fks-root .sec-h,html body #fks-root .use-h,html body #fks-root .pro-h,html body #fks-root .final h2,html body #fks-root .rg-h,html body #fks-root h2,html body #fks-root h3{-webkit-hyphens:manual!important;hyphens:manual!important;overflow-wrap:break-word}
+/* Inhaltsübersicht am Handy als Apple-Kachel */
+html body #fks-root .rg-toc{background:#F3F6F9!important;border:0!important;box-shadow:none!important;border-radius:22px!important}
