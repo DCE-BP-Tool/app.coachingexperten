@@ -498,3 +498,4 @@ html body #fks-root .pro-steps{padding:36px 24px!important;border-radius:26px!im
 html body #fks-root .pro-copy{align-items:flex-start}
 html body #fks-root .pro-box::before,html body #fks-root .pro-box::after{display:none!important}
 html body #fks-root .pro-steps li:last-child .pro-n{background:#FFB430!important;color:#1a2535!important}
+html body #fks-root .pro-steps{position:relative;overflow:hidden!important}
