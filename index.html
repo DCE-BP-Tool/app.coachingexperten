@@ -2001,7 +2001,7 @@ html body #appView .hdr-hamburger.open span:nth-child(3){top:19.1px!important;tr
 html body #appView .hdr-dropdown{border-radius:14px!important;padding:6px 0!important;min-width:250px}
 html body #appView .hdr-dropdown button{border-radius:0!important;padding:12px 18px!important;font-size:15.5px!important;width:100%;text-align:left}
 html body #appView .hdr-dropdown button+button{border-top:.5px solid rgba(60,60,67,.18)!important}
-html body #appView .hdr-dropdown .logout-btn{margin-top:6px;border-top:6px solid rgba(118,118,128,.08)!important}
+html body #appView .hdr-dropdown .logout-btn{margin-top:0;border-top:.5px solid rgba(60,60,67,.18)!important}
 html body #appView .hdr-dropdown-name{padding:10px 18px 12px!important}
 /* Konto-Symbol in Deinem Blau */
 html body #appView .hdr-avatar{background:linear-gradient(160deg,#4FB3E6 0%,#1881B0 70%)!important;color:#fff!important;font-weight:600!important;border:0!important}
@@ -2020,6 +2020,19 @@ html body #appView :is(.pq-total,.fz-total)::before{content:"";position:absolute
 @media(max-width:600px){html body #appView :is(.pq-total,.fz-total){flex-direction:column!important;align-items:flex-start!important;gap:4px!important}}
 html body #appView :is(.pq-total,.fz-total) span{color:rgba(255,255,255,.85)!important}
 html body #appView :is(.pq-total,.fz-total)::after{border-radius:0!important;right:-30px!important;top:auto!important;bottom:-40px!important;width:150px!important;height:150px!important;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) no-repeat left center/auto 150px!important;filter:brightness(0) invert(1);opacity:.08;transform:rotate(-8deg)}
+@media(max-width:980px){html body #appView .hdr-dropdown-name{border-bottom:.5px solid rgba(60,60,67,.18)!important;margin-bottom:0!important}}
+/* Konto-Menü am Desktop: ruhig wie ein macOS-Menü, Auswahl als runde Fläche, eine feine Linie vor Abmelden */
+@media(min-width:981px){
+html body #appView .hdr-dropdown{padding:6px!important;min-width:248px!important;border-radius:14px!important}
+html body #appView .hdr-dropdown-name{position:relative;padding:10px 12px 12px!important;margin:0 0 11px!important;border-bottom:0!important;font-size:13px!important;font-weight:500!important;color:#6E6E73!important}
+html body #appView .hdr-dropdown button{border-radius:9px!important;padding:10px 12px!important;font-size:15px!important;border-top:0!important;margin:0!important}
+html body #appView .hdr-dropdown button:hover{background:#F1F4F7!important}
+html body #appView .hdr-dropdown button+button{border-top:0!important}
+html body #appView .hdr-dropdown .logout-btn{position:relative;margin-top:11px!important;border-top:0!important;color:#C0392B!important}
+html body #appView .hdr-dropdown-name::after{content:"";position:absolute;left:12px;right:12px;bottom:-6px;border-top:1px solid #E6E9EE}
+html body #appView .hdr-dropdown .logout-btn::before{content:"";position:absolute;left:12px;right:12px;top:-6px;border-top:1px solid #E6E9EE}
+html body #appView .hdr-dropdown .logout-btn:hover{background:#FDF1EF!important}
+}
 /* Umschalter wie im Kontakt-Pop-up (Herr/Frau) */
 html body #appView .pq-seg,html body #appView .fz-pills,html body #authView .use-tabs{background:#fff!important;border:1px solid #C9CDD3!important;border-radius:999px!important;padding:3px!important;gap:4px!important;box-shadow:none!important}
 html body #appView .pq-seg button,html body #appView .fz-pill,html body #authView .use-tab{border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:#252A3A!important;font-family:Poppins,system-ui,sans-serif!important;font-weight:500!important;transition:background .2s,color .2s,box-shadow .2s}
