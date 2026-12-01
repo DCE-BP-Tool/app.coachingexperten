@@ -4863,8 +4863,8 @@ function heroGo(){try{showPanel('panelOnboard');}catch(e){}var c=document.getEle
   document.head.appendChild(st);
 
   var SAMPLE={
-    0:[['ex_idea','Ich eröffne ein Café mit regionalem Frühstück in der Innenstadt. Brot, Eier und Kaffee kommen von Betrieben aus der Region.'],
-       ['ex_motivation','Ich arbeite seit zwölf Jahren in der Gastronomie und möchte mein eigenes Konzept umsetzen.']],
+    0:[['ex_motivation','Ich arbeite seit zwölf Jahren in der Gastronomie und möchte mein eigenes Konzept umsetzen.'],
+       ['ex_idea','Ich eröffne ein Café mit regionalem Frühstück in der Innenstadt. Brot, Eier und Kaffee kommen von Betrieben aus der Region.']],
     1:[['co_product','Frühstück, Brunch am Wochenende und Kaffeespezialitäten, alles mit regionalen Zutaten.']],
     2:[['mkt_target','Berufstätige aus den Büros im Umfeld und Familien, die am Wochenende brunchen.']]
   };
@@ -4900,12 +4900,15 @@ function heroGo(){try{showPanel('panelOnboard');}catch(e){}var c=document.getEle
   async function run(){
     for(;;){
       window._savedData={}; window._doneSet=new Set();
+      try{ if(!window._dmFin0) window._dmFin0=JSON.stringify(window._finData||{}); window._finData=JSON.parse(window._dmFin0); }catch(e){}
       for(var i=0;i<CHAIN.length;i++){
         var ch=CHAIN[i];
         goTo(ch);
-        await sleep(1100);
+        try{ var sc0=document.getElementById('eScroll'); if(sc0) sc0.scrollTo({top:0}); }catch(e){}
+        await sleep(1600);
         var list=SAMPLE[ch]||[];
         for(var j=0;j<list.length;j++){ await typeInto(list[j][0],list[j][1]); }
+        if(ch===10){ await sleep(1400); }
         if(ch!==10){ window._doneSet.add(ch); try{buildSidebar();}catch(e){} }
         await sleep(ch===10?4200:1600);
       }
