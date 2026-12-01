@@ -463,3 +463,9 @@ html body #fks-root .final-usp{gap:10px!important;margin-bottom:32px!important}
 html body #fks-root .final-usp li{font-size:15px!important;font-weight:500!important;line-height:1.4!important}
 html body #fks-root .final-btns .btn,html body #fks-root .final-btns a,html body #fks-root .final-btns button{font-size:15px!important;font-weight:500!important;height:48px;min-height:48px;padding:0 26px!important;display:inline-flex;align-items:center}
 @media (max-width:980px){html body #fks-root .final-copy p{font-size:16px!important}}
+/* Alle übrigen Container im Apple-Look: hellgraue Fläche, ohne Rahmen und Schatten */
+html body #fks-root .contents-facts > div,html body #fks-root .rg-box,html body #fks-root .rg-docs > li,html body #fks-root .rg-cmp > div,html body #fks-root .rg-case > div,html body #fks-root .rg-side > div{background:#F3F6F9!important;border:0!important;box-shadow:none!important;border-radius:22px!important}
+html body #fks-root .rg-cmp > div,html body #fks-root .rg-case > div,html body #fks-root .rg-box{padding:28px 28px!important}
+html body #fks-root .rg-docs > li{padding:22px 22px!important}
+html body #fks-root .ck-direct{background:#F3F6F9!important;border:0!important;box-shadow:none!important;border-radius:16px!important}
+html body #fks-root .btn{box-shadow:none!important}
