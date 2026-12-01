@@ -556,3 +556,9 @@ html body #fks-root .final-box{padding-bottom:0!important;overflow:hidden!import
 html body #fks-root .final-fig{height:220px!important;overflow:hidden!important;margin:8px auto 0!important;align-self:end!important}
 html body #fks-root .final-fig .sheet{transform:none!important}
 }
+/* Dunkelblaue Kacheln wie Startseite (0-€-Kachel), Logo unten rechts */
+html body #fks-root :is(.facts-in > li:nth-child(4),.contents-facts > div:nth-child(3)){position:relative!important;overflow:hidden!important;isolation:isolate;background:radial-gradient(120% 80% at 100% 0%,#2a9fd4 0%,rgba(42,159,212,0) 60%),linear-gradient(165deg,#0d3550 0%,#14628a 55%,#1881B0 100%)!important;color:#fff!important}
+html body #fks-root :is(.facts-in > li:nth-child(4),.contents-facts > div:nth-child(3))::after{content:""!important;position:absolute!important;right:-34px;bottom:-34px;width:150px;height:150px;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) no-repeat left center/auto 150px;filter:brightness(0) invert(1);opacity:.09;transform:rotate(-8deg);pointer-events:none;z-index:-1;display:block!important}
+html body #fks-root .facts-in > li:nth-child(4) :is(b,.fx-t),html body #fks-root .contents-facts > div:nth-child(3) :is(dt,dt *,dd b){color:#fff!important}
+html body #fks-root .facts-in > li:nth-child(4) .fx-t,html body #fks-root .contents-facts > div:nth-child(3) dd{color:rgba(255,255,255,.82)!important}
+html body #fks-root .facts-in > li:nth-child(4) .fx-ic svg.sfi{fill:#9FD6F0!important}
