@@ -101,7 +101,7 @@ a{color:var(--blue)}
 .link-row .link-btn{margin:12px 0 0}
 .btn-link-mail{margin-top:10px;background:#fff;border:1px solid #d5dee6;color:var(--ink)}
 .btn-link-mail:hover,.btn-link-mail.on{border-color:var(--blue);color:var(--blue)}
-.link-hint{margin:-4px 0 14px}
+.link-hint{margin:0 0 14px}
 @media (max-width:760px){html body #authView .hero-card{background:#fff;border:1px solid #E3E9EF;box-shadow:0 2px 6px rgba(16,42,67,.06),0 12px 32px rgba(16,42,67,.10)}}
 
 /* ── Boot-Loader ── */
@@ -2912,8 +2912,9 @@ window._loginLinkMode = false;
 function toggleLinkMode(on){
   window._loginLinkMode = !!on;
   const show=(id,v)=>{ const el=document.getElementById(id); if(el) el.style.display=v?'':'none'; };
-  show('loginPwRow',!on); show('resetRow',!on); show('linkHint',on); show('linkBackBtn',on);
-  const mb=document.getElementById('linkModeBtn'); if(mb) mb.classList.toggle('on',!!on);
+  show('loginPwRow',!on); show('resetRow',!on); show('linkHint',on); show('linkBackBtn',on); show('linkModeBtn',!on);
+  const pl=document.getElementById('panelLogin');
+  if(pl){ const g=pl.querySelector('.btn-google'); if(g) g.style.display=on?'none':''; const o=pl.querySelector('.or'); if(o) o.style.display=on?'none':''; }
   const lb=document.getElementById('loginBtn'); if(lb) lb.textContent= on?'Anmeldelink senden':'Anmelden';
   const err=document.getElementById('loginErr'); if(err) err.style.display='none';
   const em=document.getElementById('loginEmail'); if(em) em.focus();
