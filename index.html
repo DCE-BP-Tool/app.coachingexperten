@@ -2016,6 +2016,7 @@ html body #appView .pq-total b{white-space:nowrap!important;flex-shrink:0!import
 /* Fortschrittsbalken im selben Blau wie die Profi-Kachel links, mit Logo als Wasserzeichen */
 html body #appView .pq-total{background:var(--grad)!important;animation:none!important;border-radius:20px!important;padding:20px 24px!important}
 html body #appView .pq-total>*{position:relative;z-index:1}
+html body #appView .pq-total::before{content:"";position:absolute;left:-28px;bottom:-46px;width:130px;height:130px;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) no-repeat left center/auto 130px;filter:brightness(0) invert(1);opacity:.08;transform:rotate(8deg);pointer-events:none}
 @media(max-width:600px){html body #appView .pq-total{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}}
 html body #appView .pq-total span{color:rgba(255,255,255,.85)!important}
 html body #appView .pq-total::after{border-radius:0!important;right:-30px!important;top:auto!important;bottom:-40px!important;width:150px!important;height:150px!important;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) no-repeat left center/auto 150px!important;filter:brightness(0) invert(1);opacity:.08;transform:rotate(-8deg)}
