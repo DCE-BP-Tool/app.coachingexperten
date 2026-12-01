@@ -604,3 +604,11 @@ html body #fks-root .rg-box.rg-brief li > b:first-child{font-size:17px!important
 @media(max-width:767px){html body #fks-root .rg-box.rg-brief li > b:first-child{font-size:16px!important}}
 html body #fks-root .rg-box.rg-brief > .fx-ic,html body #fks-root .rg-box.rg-brief > .rg-box-h{align-self:center!important;margin:0!important}
 html body #fks-root .rg-box.rg-brief > .rg-box-h{color:#fff!important;line-height:32px!important;padding:0!important}
+html body #fks-root .rg-box.rg-brief > .fx-ic{grid-row:1!important;grid-column:1!important}
+html body #fks-root .rg-box.rg-brief > .rg-box-h{grid-row:1!important;grid-column:2!important}
+/* In dunkelblauen Kacheln alles weiß: Schrift, Labels, Symbole */
+html body #fks-root :is(.rg-brief,.rg-cta,.facts-in > li:nth-child(4),.contents-facts > div:nth-child(3),.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)),
+html body #fks-root :is(.rg-brief,.rg-cta,.facts-in > li:nth-child(4),.contents-facts > div:nth-child(3),.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)) *:not(.btn),
+html body #fks-root .rg-box.rg-brief li > b:first-child{color:#fff!important}
+html body #fks-root :is(.rg-brief,.facts-in > li:nth-child(4),.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)) .fx-ic svg.sfi{fill:#fff!important}
+html body #fks-root :is(.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)) small{background:rgba(255,255,255,.16)!important}
