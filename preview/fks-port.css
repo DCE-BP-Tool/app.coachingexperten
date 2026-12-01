@@ -482,3 +482,16 @@ html body #fks-root .pro-steps li span:not(.pro-n){font-size:15px!important;font
 @media (min-width:981px){html body #fks-root .hero-h1,html body #fks-root .sec-h,html body #fks-root .use-h,html body #fks-root .pro-h,html body #fks-root .final h2,html body #fks-root .rg-h,html body #fks-root h3{-webkit-hyphens:manual!important;hyphens:manual!important}}
 @media (max-width:980px){html body #fks-root .pro-p{font-size:16px!important}}
 @media (min-width:981px){html body #fks-root .pro-h span{white-space:nowrap}}
+/* AVGS-Block als Apple-Bento: zwei eigenständige Kacheln mit Abstand */
+html body #fks-root .pro-box{background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;gap:16px!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important}
+html body #fks-root .pro-copy{background:#fff!important;border-radius:32px!important;padding:60px 56px!important;display:flex;flex-direction:column;justify-content:center}
+html body #fks-root .pro-steps{border-radius:32px!important;padding:56px 52px!important;background:radial-gradient(520px 320px at 100% 100%,rgba(255,180,48,.18),transparent 60%),linear-gradient(160deg,#1881B0 0%,#0E5679 100%)!important;display:flex;flex-direction:column;justify-content:center}
+html body #fks-root .pro-steps-h{color:rgba(255,255,255,.7)!important;letter-spacing:0!important;text-transform:none!important;margin-bottom:22px!important}
+html body #fks-root .pro-steps ol,html body #fks-root .pro-steps ul{gap:6px}
+html body #fks-root .pro-n{background:rgba(255,255,255,.16)!important;border:0!important;color:#fff!important;font-weight:600!important}
+html body #fks-root .pro-steps li span:not(.pro-n){color:rgba(255,255,255,.78)!important}
+html body #fks-root .pro-steps li b{color:#fff!important}
+html body #fks-root .pro-usp{margin-bottom:30px!important}
+@media (max-width:980px){html body #fks-root .pro-box{grid-template-columns:1fr!important;gap:12px!important}
+html body #fks-root .pro-copy{padding:36px 24px!important;border-radius:26px!important}
+html body #fks-root .pro-steps{padding:36px 24px!important;border-radius:26px!important}}
