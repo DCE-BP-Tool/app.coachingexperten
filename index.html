@@ -2011,6 +2011,14 @@ html body #appView #ePanel .fin-grid:not(.fblock .fin-grid)>.fin-card{background
 @media(max-width:900px){html body #appView #ePanel .fin-grid:not(.fblock .fin-grid){padding:20px!important;border-radius:18px!important}}
 html body #appView .hdr .btn-ghost{background:#EEF3F7!important;border-color:transparent!important;color:#1881B0!important;padding:0 18px!important}
 html body #appView .hdr .btn-ghost:hover{background:#E2EBF2!important}
+/* Fortschrittsbalken: Zahl bleibt in einer Zeile */
+html body #appView .pq-total b{white-space:nowrap!important;flex-shrink:0!important}
+/* Fortschrittsbalken im selben Blau wie die Profi-Kachel links, mit Logo als Wasserzeichen */
+html body #appView .pq-total{background:var(--grad)!important;animation:none!important;border-radius:20px!important;padding:20px 24px!important}
+html body #appView .pq-total>*{position:relative;z-index:1}
+@media(max-width:600px){html body #appView .pq-total{flex-direction:column!important;align-items:flex-start!important;gap:4px!important}}
+html body #appView .pq-total span{color:rgba(255,255,255,.85)!important}
+html body #appView .pq-total::after{border-radius:0!important;right:-30px!important;top:auto!important;bottom:-40px!important;width:150px!important;height:150px!important;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) no-repeat left center/auto 150px!important;filter:brightness(0) invert(1);opacity:.08;transform:rotate(-8deg)}
 /* Umschalter wie im Kontakt-Pop-up (Herr/Frau) */
 html body #appView .pq-seg,html body #appView .fz-pills,html body #authView .use-tabs{background:#fff!important;border:1px solid #C9CDD3!important;border-radius:999px!important;padding:3px!important;gap:4px!important;box-shadow:none!important}
 html body #appView .pq-seg button,html body #appView .fz-pill,html body #authView .use-tab{border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:#252A3A!important;font-family:Poppins,system-ui,sans-serif!important;font-weight:500!important;transition:background .2s,color .2s,box-shadow .2s}
@@ -3307,8 +3315,9 @@ function buildEditor() {
   document.getElementById('eDesc').textContent = ch.desc;
   const panel = document.getElementById('ePanel');
   panel.innerHTML = '';
-  if (ch.isGründer){buildGründer(panel);renderLogoBox();renderLivePreview();return;}
-  if (ch.isSwot){buildSwot(panel);renderLivePreview();return;}
+  window._dceTotIds=null;
+  if (ch.isGründer){buildGründer(panel);dceTotBar(panel,ch.title,dceGrReq);renderLogoBox();renderLivePreview();return;}
+  if (ch.isSwot){buildSwot(panel);dceTotBar(panel,ch.title,['sw_s','sw_w','sw_o','sw_t']);renderLivePreview();return;}
   if (ch.isFinance){buildFinance(panel);renderLivePreview();return;}
   const n=ch.fields.filter(f=>!f.opt).length;
   const prog=document.createElement('div');
@@ -3359,6 +3368,24 @@ function pqRefresh(){
   const fl=document.getElementById('pqFill'); if(fl) fl.style.width=Math.round(done/n*100)+'%';
   const tx=document.getElementById('pqTxt'); if(tx) tx.textContent=done+' von '+n+' Fragen beantwortet';
   const tt=document.getElementById('pqTot'); if(tt) tt.textContent=done+' von '+n+' beantwortet';
+}
+
+/* Fortschrittsbalken für SWOT und Gründer/Team: ein Feld zählt, sobald es ausgefüllt ist */
+const DCE_GR_REQ=['gr_vorname','gr_nachname','gr_geburt_de','gr_strasse','gr_plz','gr_ort','gr_telefon','gr_email','gr_ausbildung','gr_erfahrung','gr_kompetenz','gr_luecken','gr_status'];
+/* Bei ALG I zählen auch Tage, Betrag und Agentur */
+function dceGrReq(){ const st=document.getElementById('gr_status'); return st&&st.value==='ALG I Empfänger'?DCE_GR_REQ.concat(['gr_alg_tage','gr_alg_betrag','gr_agentur']):DCE_GR_REQ; }
+function dceTotCount(){
+  const ids=typeof window._dceTotIds==='function'?window._dceTotIds():window._dceTotIds; const tt=document.getElementById('pqTot'); if(!ids||!tt) return;
+  const done=ids.filter(id=>{ const el=document.getElementById(id); return el&&String(el.value||'').trim()!==''; }).length;
+  tt.textContent=done+' von '+ids.length+' ausgefüllt';
+}
+function dceTotBar(panel,title,ids){
+  window._dceTotIds=ids;
+  const tot=document.createElement('div'); tot.className='pq-total';
+  tot.innerHTML=`<span>${esc(title)}</span><b id="pqTot"></b>`;
+  panel.appendChild(tot);
+  if(!panel._dceTot){ panel._dceTot=1; panel.addEventListener('input',dceTotCount); panel.addEventListener('change',dceTotCount); }
+  dceTotCount();
 }
 
 function onInput(id,el) {
@@ -3524,7 +3551,7 @@ function buildGründer(panel) {
         </div>
         <div class="fin-row"><label>Verbleibende ALG-Tage</label><input class="fin-input" id="gr_alg_tage" type="number" min="0" placeholder="0" value="${esc(s.gr_alg_tage)}"></div>
         <div class="fin-row"><label>Monatlicher ALG-Betrag</label><input class="fin-input" id="gr_alg_betrag" type="number" min="0" placeholder="0" value="${esc(s.gr_alg_betrag)}"><span class="fin-unit">€</span></div>
-        <div class="fin-row"><label>Agentur für Arbeit</label><input class="fin-input" id="gr_agentur" placeholder="z.B. Kaiserslautern" value="${esc(s.gr_agentur)}"></div>
+        <div class="fin-row"><label>Agentur für Arbeit</label><input class="fin-input" id="gr_agentur" placeholder="z.B. Krefeld" value="${esc(s.gr_agentur)}"></div>
       </div>
     </div>
   `;
