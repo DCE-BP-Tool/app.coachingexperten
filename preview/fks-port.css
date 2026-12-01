@@ -588,3 +588,15 @@ html body #fks-root :is(.rg-brief,.feat-grid > li:nth-child(1),.feat-grid > li:n
 html body #fks-root .rg-brief li{background:rgba(255,255,255,.1)!important;color:rgba(255,255,255,.9)!important;backdrop-filter:blur(6px)}
 html body #fks-root .rg-brief li b{color:#9FD6F0!important}
 html body #fks-root .rg-cta .btn{background:#fff!important;color:#1881B0!important;border-color:#fff!important}
+/* Infobox neu: ruhige Zeilen statt Kästchen, Label links, Text rechts, feine Trennlinien */
+html body #fks-root .rg-brief{padding:36px 40px!important;row-gap:22px!important}
+html body #fks-root .rg-brief .fx-ic,html body #fks-root .rg-brief .fx-ic svg{display:block!important}
+html body #fks-root .rg-brief .rg-box-h{line-height:1.2!important}
+html body #fks-root .rg-brief ul{grid-template-columns:1fr!important;gap:0!important}
+html body #fks-root .rg-brief li{display:grid!important;grid-template-columns:96px 1fr!important;column-gap:20px!important;align-items:baseline!important;background:none!important;backdrop-filter:none!important;border-radius:0!important;padding:16px 0!important;border-top:1px solid rgba(255,255,255,.16)!important;font-size:17px!important;line-height:1.5!important;color:rgba(255,255,255,.9)!important;hyphens:manual!important}
+html body #fks-root .rg-brief li:last-child{padding-bottom:0!important}
+html body #fks-root .rg-brief li b{font-size:17px!important;margin:0!important;color:#9FD6F0!important}
+@media(max-width:900px){html body #fks-root .rg-brief ul{grid-template-columns:1fr!important}}
+@media(max-width:767px){html body #fks-root .rg-brief{padding:24px 20px!important}html body #fks-root .rg-brief li{grid-template-columns:1fr!important;row-gap:2px!important;padding:14px 0!important;font-size:16px!important}}
+/* "Frage 12" als kleine Pille, nicht als Balken */
+html body #fks-root :is(.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)) small{display:inline-block!important;width:auto!important;align-self:flex-start!important;padding:4px 12px!important;border-radius:980px!important}
