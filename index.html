@@ -2020,7 +2020,6 @@ html body #appView :is(.pq-total,.fz-total)::before{content:"";position:absolute
 @media(max-width:600px){html body #appView :is(.pq-total,.fz-total){flex-direction:column!important;align-items:flex-start!important;gap:4px!important}}
 html body #appView :is(.pq-total,.fz-total) span{color:rgba(255,255,255,.85)!important}
 html body #appView :is(.pq-total,.fz-total)::after{border-radius:0!important;right:-30px!important;top:auto!important;bottom:-40px!important;width:150px!important;height:150px!important;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) no-repeat left center/auto 150px!important;filter:brightness(0) invert(1);opacity:.08;transform:rotate(-8deg)}
-@media(max-width:980px){html body #appView .hdr-dropdown-name{border-bottom:.5px solid rgba(60,60,67,.18)!important;margin-bottom:0!important}}
 /* Konto-Menü am Desktop: ruhig wie ein macOS-Menü, Auswahl als runde Fläche, eine feine Linie vor Abmelden */
 @media(min-width:981px){
 html body #appView .hdr-dropdown{padding:6px!important;min-width:248px!important;border-radius:14px!important}
@@ -2033,6 +2032,14 @@ html body #appView .hdr-dropdown-name::after{content:"";position:absolute;left:1
 html body #appView .hdr-dropdown .logout-btn::before{content:"";position:absolute;left:12px;right:12px;top:-6px;border-top:1px solid #E6E9EE}
 html body #appView .hdr-dropdown .logout-btn:hover{background:#FDF1EF!important}
 }
+/* Konto-Menü: Kopf mit Konto-Symbol, Name und E-Mail, klar abgesetzt von den Menüpunkten */
+html body #appView .hdr-dropdown-name{display:flex!important;align-items:center;gap:12px;background:#EEF6FA!important;border-radius:10px!important;padding:12px!important;margin:0 6px 6px!important;border-bottom:0!important}
+@media(min-width:981px){html body #appView .hdr-dropdown-name{margin:0 0 6px!important}}
+html body #appView .hdr-dropdown-name::after{display:none!important}
+html body #appView .dd-av{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#4FB3E6 0%,#1881B0 70%);color:#fff;font-weight:600;font-size:15px}
+html body #appView .dd-who{display:flex;flex-direction:column;min-width:0}
+html body #appView .dd-who b{font-size:15px;font-weight:600;color:#252A3A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #appView .dd-who small{font-weight:400;font-size:12.5px;color:#6E6E73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 /* Umschalter wie im Kontakt-Pop-up (Herr/Frau) */
 html body #appView .pq-seg,html body #appView .fz-pills,html body #authView .use-tabs{background:#fff!important;border:1px solid #C9CDD3!important;border-radius:999px!important;padding:3px!important;gap:4px!important;box-shadow:none!important}
 html body #appView .pq-seg button,html body #appView .fz-pill,html body #authView .use-tab{border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:#252A3A!important;font-family:Poppins,system-ui,sans-serif!important;font-weight:500!important;transition:background .2s,color .2s,box-shadow .2s}
@@ -3277,7 +3284,9 @@ function launchApp() {
   const dropName = document.getElementById('hdrDropName');
   if(dropName){
     const displayName = [window._profile.first, window._profile.last].filter(Boolean).join(' ');
-    dropName.textContent = [displayName, window._profile.company||''].filter(Boolean).join(' · ') || (user&&user.email?user.email:'');
+    const nm=[displayName, window._profile.company||''].filter(Boolean).join(' · ') || (user&&user.email?user.email:'');
+    const em=user&&user.email&&user.email!==nm?user.email:'';
+    dropName.innerHTML=`<span class="dd-av" aria-hidden="true">${esc(name.charAt(0).toUpperCase())}</span><span class="dd-who"><b>${esc(nm)}</b>${em?`<small>${esc(em)}</small>`:''}</span>`;
   }
   const panel=document.getElementById('ePanel');
   if(panel && !panel._autosave){
