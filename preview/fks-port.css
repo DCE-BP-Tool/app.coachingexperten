@@ -528,3 +528,21 @@ html body #fks-root .final-fig .sheet{box-shadow:0 2px 6px rgba(16,42,67,.06),0 
 @media (min-width:981px){html body #fks-root .final-box{grid-template-columns:300px minmax(0,1fr)!important}
 html body #fks-root .final-fig{order:-1}}
 @media (max-width:980px){html body #fks-root .rg-cmp > div{position:relative!important}html body #fks-root .rg-cmp .rg-tag{position:absolute!important;top:22px!important;right:22px!important;margin:0!important}html body #fks-root .rg-cmp > div > small{padding-right:110px}}
+/* ═══ APPLE TYPO-SKALA (eine Größe pro Rolle) ═══ */
+html body #fks-root{--fk-body:17px;--fk-card:22px;--fk-small:13px}
+@media (max-width:980px){html body #fks-root{--fk-body:16px;--fk-card:20px}}
+/* Kachel- und Absatz-Titel */
+html body #fks-root .facts-in li b,html body #fks-root .feat-grid h3,html body #fks-root .rg-cmp > div > b,html body #fks-root .rg-case b,html body #fks-root .rg-docs li b,html body #fks-root .rg-box-h,html body #fks-root .rg-box b:first-child,html body #fks-root .steps li b,html body #fks-root .rg-body h3,html body #fks-root .use-panel h3,html body #fks-root .faq summary{font-size:var(--fk-card)!important;font-weight:600!important;letter-spacing:-.015em!important;line-height:1.3!important;color:#252A3A}
+html body #fks-root .use-panel h3{color:#fff}
+/* Fließtext in allen Containern */
+html body #fks-root .facts-in .fx-t,html body #fks-root .facts-in li span,html body #fks-root .feat-grid p,html body #fks-root .rg-body p,html body #fks-root .rg-body li,html body #fks-root .rg-cmp p,html body #fks-root .rg-case p,html body #fks-root .rg-docs li span,html body #fks-root .rg-docs li p,html body #fks-root .rg-box p,html body #fks-root .steps li p,html body #fks-root .steps li span,html body #fks-root .faq details p,html body #fks-root .faq details li,html body #fks-root .contents-facts dd{font-size:var(--fk-body)!important;font-weight:400!important;line-height:1.6!important;color:#252A3A!important}
+/* Kleine Beschriftungen: 13 px, gut lesbar */
+html body #fks-root .rg-cmp small,html body #fks-root .feat-grid small,html body #fks-root .ck-k,html body #fks-root .ck-row small,html body #fks-root .ck-lbl,html body #fks-root .pro-k,html body #fks-root .pro-steps-h,html body #fks-root .rg-tag{font-size:var(--fk-small)!important;line-height:1.4!important}
+html body #fks-root .rg-cmp small,html body #fks-root .ck-row small,html body #fks-root .ck-lbl{color:#5E6673!important;font-weight:500!important}
+html body #fks-root .feat-grid small{color:#1881B0!important;font-weight:600!important}
+/* Plaketten als Apple-Pillen */
+html body #fks-root .rg-tag{border-radius:980px!important;padding:5px 12px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;border:0!important}
+html body #fks-root .rg-cmp > div:first-child .rg-tag{background:#E8F2F9!important;color:#1881B0!important}
+html body #fks-root .rg-cmp > div:last-child .rg-tag{background:#FFF1D6!important;color:#8A5A00!important}
+/* Buttons einheitlich */
+html body #fks-root .btn{font-size:16px!important;font-weight:500!important;min-height:48px}
