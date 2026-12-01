@@ -455,3 +455,11 @@ html body #fks-root > section.hero{padding-left:0!important;padding-right:0!impo
 html body #fks-root .hero-in{padding-left:15px!important;padding-right:15px!important}
 html body #fks-root .hero-card{margin-left:0!important;margin-right:0!important}
 }
+/* Abschluss: ruhige, einheitliche Schriftgrößen wie bei Apple */
+html body #fks-root .final-copy h2,html body #fks-root .final h2{font-size:clamp(30px,3.3vw,46px)!important;line-height:1.08!important;letter-spacing:-.03em!important;font-weight:600!important;-webkit-hyphens:manual!important;hyphens:manual!important;margin-bottom:18px!important}
+html body #fks-root .final h2 span{white-space:nowrap}
+html body #fks-root .final-copy p{font-size:17px!important;line-height:1.55!important;font-weight:400!important;color:rgba(255,255,255,.86)!important;max-width:460px;margin-bottom:24px!important}
+html body #fks-root .final-usp{gap:10px!important;margin-bottom:32px!important}
+html body #fks-root .final-usp li{font-size:15px!important;font-weight:500!important;line-height:1.4!important}
+html body #fks-root .final-btns .btn,html body #fks-root .final-btns a,html body #fks-root .final-btns button{font-size:15px!important;font-weight:500!important;height:48px;min-height:48px;padding:0 26px!important;display:inline-flex;align-items:center}
+@media (max-width:980px){html body #fks-root .final-copy p{font-size:16px!important}}
