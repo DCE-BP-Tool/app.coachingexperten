@@ -546,3 +546,13 @@ html body #fks-root .rg-cmp > div:first-child .rg-tag{background:#E8F2F9!importa
 html body #fks-root .rg-cmp > div:last-child .rg-tag{background:#FFF1D6!important;color:#8A5A00!important}
 /* Buttons einheitlich */
 html body #fks-root .btn{font-size:16px!important;font-weight:500!important;min-height:48px}
+/* Handy: Vordruck-Blätter sitzen bündig am unteren Containerrand */
+@media (max-width:980px){
+html body #fks-root .use-box{padding-bottom:0!important;overflow:hidden!important}
+html body #fks-root .use-panels,html body #fks-root .use-panel{margin-bottom:0!important;padding-bottom:0!important}
+html body #fks-root .use-fig{margin:28px auto 0!important;align-self:end!important;line-height:0}
+html body #fks-root .use-fig .sheet{margin-bottom:0!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+html body #fks-root .final-box{padding-bottom:0!important;overflow:hidden!important}
+html body #fks-root .final-fig{height:220px!important;overflow:hidden!important;margin:8px auto 0!important;align-self:end!important}
+html body #fks-root .final-fig .sheet{transform:none!important}
+}
