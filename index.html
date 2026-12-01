@@ -1687,7 +1687,7 @@ html body #authView .feat-grid .fx-ic{margin-bottom:18px!important}
   html, body{
     height:auto !important;
     min-height:100% !important;
-    overflow-x:hidden !important;
+    overflow-x:clip !important;
     overflow-y:visible !important;
     overscroll-behavior-y:auto !important;
   }
@@ -1722,7 +1722,7 @@ html body #authView .feat-grid .fx-ic{margin-bottom:18px!important}
 html body #appView{--ink:#252A3A;--ink2:#6E6E73;--blue:#1881B0;--line:#D2D2D7;--hair:rgba(0,0,0,.08);--bg:#F3F6F9;--card:#fff;--grad:linear-gradient(165deg,#0d3550 0%,#14628a 60%,#1881B0 100%);font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 
 /* Kopfleiste: Glas, eine Hauptaktion */
-html body #appView .hdr{background:rgba(255,255,255,.78)!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)!important;box-shadow:none!important;height:64px}
+html body #appView .hdr{background:rgba(255,255,255,.92)!important;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)!important;box-shadow:none!important;height:64px}
 html body #appView .hdr-planname{font-weight:500;letter-spacing:-.2px}
 html body #appView .save-pill{border:0!important;font-size:13px;font-weight:400}
 html body #appView .save-pill #saveStatus{}
@@ -1866,7 +1866,7 @@ html body #appView .hdr-dropdown button{border-radius:8px!important;font-size:14
 html body #appView .hdr-dropdown button:hover{background:rgba(0,0,0,.05)!important}
 html body #appView .hdr-dropdown .logout-btn{color:#C0392B!important}
 /* Kopfleiste Startseite: gleiches Glas */
-html body #authView .top{background:rgba(255,255,255,.78)!important;backdrop-filter:saturate(180%) blur(20px)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+html body #authView .top{background:rgba(255,255,255,.92)!important;backdrop-filter:saturate(180%) blur(20px)!important;-webkit-backdrop-filter:saturate(180%) blur(20px)!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
 html body #authView .top.scrolled{box-shadow:none!important}
 html body #appView .fin-row{gap:12px!important}
 html body #appView .fin-row .fin-input{width:140px!important;min-width:0!important;flex:0 0 140px!important;margin-left:auto;font-size:14px!important;padding:0 10px!important}
@@ -1972,6 +1972,28 @@ html body #appView #fz button.btn:not(.btn-primary):not(.fz-pill){border-radius:
 html body #appView .si.active .si-name{font-weight:400!important;text-shadow:0 0 .4px currentColor,0 0 .4px currentColor;color:#1D1D1F!important}
 /* Nach der Anmeldung: Startseite wirklich ausblenden (die Handy-Regel mit display:flex!important hat sie sonst über das Tool gelegt) */
 html body #authView[style*="display: none"],html body #authView[style*="display:none"]{display:none!important}
+/* Handy-Kopfleiste Tool: Logo links, Speicherstatus als Punkt, Menü rechts; Planname steht im Menü */
+@media (max-width:980px){
+html body #appView .hdr{height:56px!important;padding:0 12px 0 16px!important;gap:10px!important}
+html body #appView .hdr-planname{display:none!important}
+html body #appView .hdr .save-pill{display:flex!important;padding:0!important;margin-left:auto;font-size:12px!important}
+html body #appView .hdr .save-pill #saveStatus{display:inline;font-size:12.5px;color:#6E6E73;white-space:nowrap}
+html body #appView .hdr .save-pill .save-dot{width:8px;height:8px}
+html body #appView .hdr-hamburger{width:40px!important;height:40px!important;border-radius:999px!important;background:#F1F4F7!important;border:0!important}
+html body #appView .hdr-dropdown-name{font-weight:600!important;color:#252A3A!important;font-size:14px!important}
+html body #appView .mnav{border-top:0!important}
+}
+/* Handy-Kopfleiste Startseite bleibt beim Scrollen oben */
+@media (max-width:980px){html body #authView .top{position:sticky!important;top:0!important;z-index:40!important;background:#fff!important}}
+/* Menü-Symbol im Apple-Stil: zwei feine Linien, wird zum X */
+html body #appView .hdr-hamburger{gap:0!important;position:relative!important;background:transparent!important}
+html body #appView .hdr-hamburger:active{background:rgba(0,0,0,.05)!important}
+html body #appView .hdr-hamburger span{position:absolute!important;left:50%;width:18px!important;height:1.75px!important;margin-left:-9px;background:#252A3A!important;border-radius:2px!important;transition:transform .25s cubic-bezier(.2,.7,.2,1),top .25s cubic-bezier(.2,.7,.2,1),opacity .2s!important}
+html body #appView .hdr-hamburger span:nth-child(1){top:16px}
+html body #appView .hdr-hamburger span:nth-child(2){display:none!important}
+html body #appView .hdr-hamburger span:nth-child(3){top:22.5px}
+html body #appView .hdr-hamburger.open span:nth-child(1){top:19.25px;transform:rotate(45deg)!important}
+html body #appView .hdr-hamburger.open span:nth-child(3){top:19.25px;transform:rotate(-45deg)!important}
 /* Umschalter wie im Kontakt-Pop-up (Herr/Frau) */
 html body #appView .pq-seg,html body #appView .fz-pills,html body #authView .use-tabs{background:#fff!important;border:1px solid #C9CDD3!important;border-radius:999px!important;padding:3px!important;gap:4px!important;box-shadow:none!important}
 html body #appView .pq-seg button,html body #appView .fz-pill,html body #authView .use-tab{border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:#252A3A!important;font-family:Poppins,system-ui,sans-serif!important;font-weight:500!important;transition:background .2s,color .2s,box-shadow .2s}
@@ -2450,7 +2472,7 @@ html body #appView .pq-seg button,html body #appView .fz-pill,html body #authVie
       </div>
       <nav class="sb-nav" id="sbNav"></nav>
       <div class="sb-foot">
-        <div class="sb-tip"><b>Lieber mit Profi an Deiner Seite?</b>Mit AVGS-Gutschein erstellen wir Deinen Businessplan gemeinsam mit Dir, für Dich kostenlos.<button onclick="openContact()">Kostenlos anfragen</button></div>
+        <div class="sb-tip"><b>Lieber mit Profi an Deiner Seite?</b>Mit einem AVGS-Gutschein erstellen wir Deinen Businessplan gemeinsam mit Dir. Für Dich ist das kostenlos.<button onclick="openContact()">Kostenlos anfragen</button></div>
       </div>
     </aside>
 
