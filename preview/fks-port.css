@@ -562,3 +562,6 @@ html body #fks-root :is(.facts-in > li:nth-child(4),.contents-facts > div:nth-ch
 html body #fks-root .facts-in > li:nth-child(4) :is(b,.fx-t),html body #fks-root .contents-facts > div:nth-child(3) :is(dt,dt *,dd b){color:#fff!important}
 html body #fks-root .facts-in > li:nth-child(4) .fx-t,html body #fks-root .contents-facts > div:nth-child(3) dd{color:rgba(255,255,255,.82)!important}
 html body #fks-root .facts-in > li:nth-child(4) .fx-ic svg.sfi{fill:#9FD6F0!important}
+html body #fks-root .facts-in > li{background:#F3F6F9!important;border:0!important;border-radius:22px!important;padding:32px 28px!important;box-shadow:none!important}
+html body #fks-root .facts-in{gap:16px!important}
+@media(max-width:767px){html body #fks-root .facts-in > li{padding:24px 22px!important}html body #fks-root .facts-in{gap:12px!important}}
