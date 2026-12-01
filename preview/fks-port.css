@@ -622,3 +622,4 @@ html body #fks-root :is(.facts-in > li,.contents-facts > div,.feat-grid > li,.rg
 html body #fks-root .feat-grid > li small{display:inline-block!important;width:auto!important;align-self:flex-start!important;padding:4px 12px!important;border-radius:980px!important;background:rgba(255,255,255,.16)!important;border-color:transparent!important}
 html body #fks-root :is(.rg-cmp,.rg-case,.rg-docs) .rg-tag{background:#fff!important;color:#14628a!important}
 html body #fks-root :is(.rg-cta,.ck-direct) .btn{background:#fff!important;color:#1881B0!important;border-color:#fff!important}
+html body #fks-root .rg-cmp > div > span.rg-tag,html body #fks-root .rg-cmp > div > span.rg-tag.am{background:rgba(255,255,255,.16)!important;color:#fff!important;border:0!important}
