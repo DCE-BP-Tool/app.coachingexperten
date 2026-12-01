@@ -2052,6 +2052,9 @@ html body #appView .dd-who small{font-weight:400;font-size:13px;color:#6E6E73;wh
 }
 /* H1 am Handy: „Businessplan-Tool“ passt in eine Zeile */
 @media(max-width:640px){html body #authView .hero-h1{font-size:min(var(--t1),calc((100vw - 34px)/9.4))!important}}
+html body #appView .dce-start{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+html body #appView .pf-calc{margin:8px 0 0;font-size:14px;color:#6E6E73;line-height:1.45}
+html body #appView .pf-calc b{color:#252A3A;font-weight:600}
 /* Umschalter wie im Kontakt-Pop-up (Herr/Frau) */
 html body #appView .pq-seg,html body #appView .fz-pills,html body #authView .use-tabs{background:#fff!important;border:1px solid #C9CDD3!important;border-radius:999px!important;padding:3px!important;gap:4px!important;box-shadow:none!important}
 html body #appView .pq-seg button,html body #appView .fz-pill,html body #authView .use-tab{border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:#252A3A!important;font-family:Poppins,system-ui,sans-serif!important;font-weight:500!important;transition:background .2s,color .2s,box-shadow .2s}
@@ -2216,7 +2219,8 @@ html body #appView .pq-seg button,html body #appView .fz-pill,html body #authVie
             </div></div>
             <div class="q"><div class="q-num">8</div><div class="q-body">
               <label class="q-label" for="obKapital">Wie viel Kapital brauchst Du ungefähr?</label>
-              <select class="fi" id="obKapital" onchange="obPreview()"><option value="">Bitte auswählen …</option><option>Unter 5.000 €</option><option>5.000 bis 25.000 €</option><option>25.000 bis 50.000 €</option><option>50.000 bis 100.000 €</option><option>Über 100.000 €</option></select>
+              <div class="q-hint">Eine Schätzung reicht. Den genauen Betrag rechnet später der Finanzteil.</div>
+              <input class="fi" id="obKapital" type="text" inputmode="numeric" placeholder="z. B. 60.000 €" oninput="obPreview()" onchange="dceKapFmt(this,true)">
             </div></div>
             <div class="q-actions"><button class="btn btn-ghost" onclick="obNext(2)">Zurück</button><button class="btn btn-primary" id="obBtn3" onclick="obToSave()">Weiter</button></div>
           </section>
@@ -3502,11 +3506,52 @@ function buildSwot(panel) {
   panel.appendChild(block);
 }
 
+/* Eckdaten aus dem Start-Fragebogen: im Tool sichtbar und änderbar (gespeichert im Profil) */
+const DCE_PF={
+  purpose:[['jobcenter','Agentur für Arbeit / Jobcenter'],['bank','Bank / Kredit'],['investor','Investor / Business Angel'],['intern','Für mich selbst']],
+  branche:['Handel & E-Commerce','Dienstleistung','Handwerk & Bau','Gastronomie & Hotellerie','IT & Software','Gesundheit & Pflege','Beratung & Coaching','Produktion & Industrie','Kreativwirtschaft','Sonstiges'],
+  rechtsform:['Einzelunternehmen','GbR','UG (haftungsbeschränkt)','GmbH','GmbH & Co. KG','AG','Noch nicht entschieden'],
+  gruendung:['Sofort / bereits gegründet','In den nächsten 3 Monaten','In den nächsten 6 Monaten','In 6–12 Monaten','In mehr als 12 Monaten'],
+  kapital:['Unter 5.000 €','5.000 bis 25.000 €','25.000 bis 50.000 €','50.000 bis 100.000 €','Über 100.000 €']
+};
+function dcePfSel(key,list,cur){
+  const opts=list.map(o=>Array.isArray(o)?o:[o,o]);
+  if(cur && !opts.some(o=>o[0]===cur)) opts.push([cur,cur]);
+  return `<select class="fin-input" id="pf_${key==='gründung'?'gruendung':key}" onchange="dceProf('${key}',this.value)"><option value="">– bitte wählen –</option>${opts.map(([v,l])=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+}
+const DCE_MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function dceStartSel(){
+  const v=String((window._finData||{}).f_start||''); const m=/^(\d{4})-(\d{2})$/.exec(v); const y0=new Date().getFullYear();
+  const ys=[]; for(let y=y0-2;y<=y0+3;y++) ys.push(y); if(m&&!ys.includes(+m[1])) ys.push(+m[1]);
+  return `<div class="dce-start"><select class="fin-input" id="pf_start_m" aria-label="Monat der Gründung" onchange="dceStartSet()"><option value="">Monat</option>${DCE_MON.map((n,i)=>{const mm=String(i+1).padStart(2,'0');return `<option value="${mm}"${m&&m[2]===mm?' selected':''}>${n}</option>`;}).join('')}</select><select class="fin-input" id="pf_start_y" aria-label="Jahr der Gründung" onchange="dceStartSet()"><option value="">Jahr</option>${ys.map(y=>`<option${m&&+m[1]===y?' selected':''}>${y}</option>`).join('')}</select></div>`;
+}
+function dceStartSet(){
+  const mm=document.getElementById('pf_start_m').value, yy=document.getElementById('pf_start_y').value;
+  window._finData=window._finData||{};
+  if(mm&&yy) window._finData.f_start=yy+'-'+mm; else if(!mm&&!yy) delete window._finData.f_start; else return;
+  if(typeof scheduleSave==='function') scheduleSave();
+  if(typeof renderLivePreview==='function') renderLivePreview();
+}
+function dceKapFmt(el,ob){
+  const raw=String(el.value||'').trim(); if(!raw) return;
+  if(/^[\d.\s]+(,\d{1,2})?\s*(€|eur|euro)?$/i.test(raw)){ const n=Math.round(Number(raw.replace(/[^\d,]/g,'').replace(',','.'))); if(n>0){ el.value=n.toLocaleString('de-DE')+' €'; if(ob){ if(typeof obPreview==='function') obPreview(); } else dceProf('kapital',el.value); } }
+}
+function dceProf(key,val){
+  const P=window._profile=window._profile||{}; const old=P[key];
+  P[key]=key==='company'?String(val).trim():val;
+  if(key==='rechtsform'){ const S=window._savedData; const o=(S.org_rechts||'').trim(); if((!o||o===old) && val && val!=='Noch nicht entschieden') S.org_rechts=val; }
+  if(key==='branche') window._pqBr=null;
+  if(key==='company'){ const pn=document.getElementById('planName'); if(pn){ const nm=P.first||window._savedData.gr_vorname||''; pn.textContent=P.company||('Businessplan von '+nm); } const b=document.querySelector('#hdrDropName .dd-who b'); if(b){ const dn=[P.first,P.last].filter(Boolean).join(' '); b.textContent=[dn,P.company||''].filter(Boolean).join(' · ')||b.textContent; } }
+  if(typeof scheduleSave==='function') scheduleSave();
+  if(typeof renderLivePreview==='function') renderLivePreview();
+}
+
 /* ═══════════════════════
    GRÜNDERPROFIL
 ═══════════════════════ */
 function buildGründer(panel) {
   const s = window._savedData;
+  const P = window._profile||{};
   panel.innerHTML = `
     <div class="fblock">
       <div class="ftop"><div class="flabel">Persönliche Angaben</div></div>
@@ -3539,6 +3584,25 @@ function buildGründer(panel) {
           <div class="fin-row"><label>Ort</label><input class="fin-input" id="gr_ort" placeholder="Musterstadt" value="${esc(s.gr_ort)}"></div>
           <div class="fin-row"><label>Telefon</label><input class="fin-input" id="gr_telefon" placeholder="+49 123 456789" value="${esc(s.gr_telefon)}"></div>
           <div class="fin-row"><label>E-Mail</label><input class="fin-input" id="gr_email" placeholder="max@beispiel.de" value="${esc(s.gr_email)}"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fblock">
+      <div class="ftop"><div class="flabel">Eckdaten Deines Vorhabens</div></div>
+      <div class="fhint">Deine Angaben vom Start. Sie stehen auf dem Deckblatt und in der Zusammenfassung.</div>
+      <div class="fin-grid">
+        <div class="fin-card">
+          <div class="fin-card-title">Unternehmen</div>
+          <div class="fin-row"><label>Name des Unternehmens</label><input class="fin-input" id="pf_company" placeholder="z. B. Café Sonnenschein" value="${esc(P.company)}" oninput="dceProf('company',this.value)"></div>
+          <div class="fin-row"><label>Branche</label>${dcePfSel('branche',DCE_PF.branche,P.branche)}</div>
+          <div class="fin-row"><label>Rechtsform</label>${dcePfSel('rechtsform',DCE_PF.rechtsform,P.rechtsform)}</div>
+        </div>
+        <div class="fin-card">
+          <div class="fin-card-title">Planung</div>
+          <div class="fin-row"><label>Wofür brauchst Du den Businessplan?</label>${dcePfSel('purpose',DCE_PF.purpose,P.purpose)}</div>
+          <div class="fin-row"><label>Wann möchtest Du gründen?</label>${dcePfSel('gründung',DCE_PF.gruendung,P['gründung'])}</div>
+          <div class="fin-row"><label>Gründungsdatum</label>${dceStartSel()}</div>
+          <div class="fin-row"><label>Kapitalbedarf (ungefähr)</label><input class="fin-input" id="pf_kapital" type="text" inputmode="numeric" placeholder="z. B. 60.000 €" value="${esc(P.kapital)}" oninput="dceProf('kapital',this.value)" onchange="dceKapFmt(this)">${(()=>{ try{ const R=finCalc2(window._finData||{}); return R.kbGesamt>0?`<div class="pf-calc">Berechnet im Finanzteil: <b>${Math.round(R.kbGesamt).toLocaleString('de-DE')} €</b>. Dieser Wert steht im Businessplan.</div>`:''; }catch(e){ return ''; } })()}</div>
         </div>
       </div>
     </div>
