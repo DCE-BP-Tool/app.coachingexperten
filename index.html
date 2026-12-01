@@ -1970,6 +1970,8 @@ html body #appView .fz-it.y3 th[scope=row]{width:34%!important}
 html body #appView #fz button.btn:not(.btn-primary):not(.fz-pill){border-radius:999px!important;background:#fff!important;border:1px solid #D2D2D7!important;color:#252A3A!important;box-shadow:none!important;font-weight:500!important;padding:0 18px!important;min-height:38px}
 /* Aktives Kapitel: gleiche Breite wie normal, damit nichts umbricht */
 html body #appView .si.active .si-name{font-weight:400!important;text-shadow:0 0 .4px currentColor,0 0 .4px currentColor;color:#1D1D1F!important}
+/* Nach der Anmeldung: Startseite wirklich ausblenden (die Handy-Regel mit display:flex!important hat sie sonst über das Tool gelegt) */
+html body #authView[style*="display: none"],html body #authView[style*="display:none"]{display:none!important}
 /* Umschalter wie im Kontakt-Pop-up (Herr/Frau) */
 html body #appView .pq-seg,html body #appView .fz-pills,html body #authView .use-tabs{background:#fff!important;border:1px solid #C9CDD3!important;border-radius:999px!important;padding:3px!important;gap:4px!important;box-shadow:none!important}
 html body #appView .pq-seg button,html body #appView .fz-pill,html body #authView .use-tab{border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:#252A3A!important;font-family:Poppins,system-ui,sans-serif!important;font-weight:500!important;transition:background .2s,color .2s,box-shadow .2s}
@@ -2013,6 +2015,8 @@ html body #appView .pq-seg button,html body #appView .fz-pill,html body #authVie
         <option>Sonstiges</option>
       </select></div>
     <div class="cp-field"><label class="cp-label" for="cp_msg">Deine Frage / Nachricht</label><textarea class="cp-input" id="cp_msg" rows="4" placeholder="Beschreibe kurz Dein Anliegen …"></textarea></div>
+    <input type="text" id="cp_web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <div class="cp-err" id="cp_err" role="alert" style="display:none;color:#C0392B;font-size:14px;line-height:1.5;margin:-4px 0 12px"></div>
     <button class="btn btn-primary cp-btn" onclick="sendContact()">Anfrage senden</button>
     <div class="cp-success" id="cp_success">Vielen Dank! Wir melden uns in der Regel innerhalb von 24 Stunden bei Dir.</div>
     <div class="cp-note"><strong>Gut zu wissen</strong>Mit einem <b>AVGS-Gutschein</b> der Agentur für Arbeit oder des Jobcenters sind Gründercoaching und Businessplan-Erstellung mit uns für Dich <b>kostenlos</b>. Frag uns einfach, wir prüfen Deine Fördermöglichkeit.</div>
@@ -4980,38 +4984,32 @@ function closeContact() {
   document.getElementById('contactPanel').classList.remove('open');
 }
 
-function sendContact() {
-  const name  = document.getElementById('cp_name').value.trim();
-  const email = document.getElementById('cp_email').value.trim();
-  const tel   = document.getElementById('cp_tel').value.trim();
-  const thema = document.getElementById('cp_thema').value;
-  const msg   = document.getElementById('cp_msg').value.trim();
-
-  if(!name || !email || !tel) { alert('Bitte Name, E-Mail und Telefon ausfüllen.'); return; }
-  if(tel.replace(/\D/g,'').length<6) { alert('Bitte gib eine gültige Telefonnummer ein.'); return; }
-  if(!msg)            { alert('Bitte eine kurze Nachricht eingeben.'); return; }
-
-  // Mailto-Fallback (funktioniert immer, kein Server nötig)
-  const subject = encodeURIComponent(`Businessplan-Anfrage: ${thema||'Allgemein'} – ${name}`);
-  const body = encodeURIComponent(
-    `Name: ${name}
-E-Mail: ${email}
-Telefon: ${tel||'–'}
-Thema: ${thema||'–'}
-
-Nachricht:
-${msg}
-
----
-Gesendet über das DCE Businessplan-Tool`
-  );
-  const mailto = `mailto:info@die-coachingexperten.de?subject=${subject}&body=${body}`;
-  window.open(mailto, '_blank');
-
-  // Erfolgsmeldung
-  document.getElementById('cp_success').style.display = 'block';
-  document.querySelector('.cp-btn').style.display = 'none';
-  setTimeout(closeContact, 6000);
+async function sendContact() {
+  const v=id=>(document.getElementById(id)||{value:''}).value.trim();
+  const name=v('cp_name'), email=v('cp_email'), tel=v('cp_tel'), thema=v('cp_thema'), msg=v('cp_msg'), website=v('cp_web');
+  const err=document.getElementById('cp_err'), btn=document.querySelector('.cp-btn');
+  const fail=t=>{ err.textContent=t; err.style.display='block'; };
+  err.style.display='none';
+  if(!name||!email||!tel){ fail('Bitte Name, E-Mail und Telefon ausfüllen.'); return; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ fail('Bitte prüfe Deine E-Mail-Adresse.'); return; }
+  if(tel.replace(/\D/g,'').length<6){ fail('Bitte gib eine gültige Telefonnummer ein.'); return; }
+  if(!msg){ fail('Bitte schreib uns kurz Dein Anliegen.'); return; }
+  const label=btn.textContent; btn.disabled=true; btn.textContent='Wird gesendet …';
+  try{
+    const r=await fetch('https://die-coachingexperten.de/wp-json/dce/v1/beratung',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name,email,tel,thema,msg,website})});
+    let d={}; try{ d=await r.json(); }catch(x){}
+    if(!(r.ok&&d.ok)){
+      fail(r.status===429?'Du hast gerade schon mehrere Anfragen gesendet. Bitte versuch es später noch einmal.':'Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal oder schreib uns an info@die-coachingexperten.de.');
+      btn.disabled=false; btn.textContent=label; return;
+    }
+  }catch(e){
+    fail('Keine Verbindung. Bitte prüfe Dein Internet und versuch es noch einmal.');
+    btn.disabled=false; btn.textContent=label; return;
+  }
+  document.getElementById('cp_success').style.display='block';
+  btn.style.display='none';
+  ['cp_msg'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  setTimeout(function(){ closeContact(); btn.style.display=''; btn.disabled=false; btn.textContent=label; document.getElementById('cp_success').style.display='none'; },6000);
 }
 
 
@@ -5123,6 +5121,10 @@ function heroGo(){try{showPanel('panelOnboard');}catch(e){}var c=document.getEle
       window._onAuth=function(){};
       window._profile=Object.assign(window._profile||{},{company:'Café Sonnenschein',first:'Max',last:'Mustermann',purpose:'jobcenter',branche:'Gastronomie & Hotellerie',rechtsform:'Einzelunternehmen',onboarded:true});
       window._savedData=window._savedData||{};
+      window._finData=Object.assign(window._finData||{},{f_start:'2027-03',f_ust:'19',gk_steuer:'450',gk_gewerbe:'40',ir_umbau:'12000',ir_kaution:'4500',ib_masch:'18000',ib_moebel:'14000',ib_kasse:'1800',ib_pc:'1200',ib_marketing:'2500',
+        u_p1_name:'Frühstück und Brunch',u_p1_j1:'118000',u_p1_j2:'142000',u_p1_j3:'156000',u_p2_name:'Kaffee und Kuchen',u_p2_j1:'82000',u_p2_j2:'98000',u_p2_j3:'106000',u_p3_name:'Mittagstisch',u_p3_j1:'44000',u_p3_j2:'54000',u_p3_j3:'58000',u_an_0:'30',u_an_1:'20',u_an_2:'10',z_same:'100',
+        kp_mini_m:'1560',kp_lohn_d2:'21600',km_waren_m:'7200',km_waren_d2:'14000',ks_miete_m:'2400',ks_nk_m:'480',ks_werbung_m:'300',ks_vers_m:'130',ks_buchh_m:'260',ks_tel_m:'45',
+        al_name1:'Kaffeemaschine und Küchengeräte',al_w1:'18000',al_n1:'7',al_name2:'Ladeneinrichtung',al_w2:'14000',al_n2:'10',ul_m1:'2600',ul_m2:'2900',ul_m3:'3200',ek_bank:'15000',ek_verwandt:'5000',kr1_b:'50000',kr1_a:'100',kr1_z:'4.6',kr1_tf:'1',kr1_lz:'8',kk:'10000'});
       launchApp();
       run();
     }catch(e){ console.warn('Demo konnte nicht starten',e); }
