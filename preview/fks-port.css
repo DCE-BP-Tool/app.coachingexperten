@@ -621,3 +621,7 @@ html body #fks-root :is(.rg-cta) .btn{background:#fff!important;color:#1881B0!im
 html body #fks-root .rg-cmp > div:nth-child(1) > span.rg-tag{background:rgba(255,255,255,.16)!important;color:#fff!important;border:0!important}
 html body #fks-root .rg-cmp > div:first-child > span.rg-tag{background:rgba(255,255,255,.16)!important;color:#fff!important}
 html body #fks-root .feat-grid > li:nth-child(1) > small{justify-self:start!important;align-self:start!important;margin-right:auto!important;max-width:max-content!important}
+/* "So läuft's ab" dunkelblau wie Startseite, Logo unten rechts, Schrift weiß */
+html body #fks-root .pro-steps{position:relative!important;overflow:hidden!important;isolation:isolate;background:radial-gradient(120% 80% at 100% 0%,#2a9fd4 0%,rgba(42,159,212,0) 60%),linear-gradient(165deg,#0d3550 0%,#14628a 55%,#1881B0 100%)!important}
+html body #fks-root .pro-steps::before{content:""!important;position:absolute!important;inset:auto -34px -34px auto!important;width:170px!important;height:170px!important;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) no-repeat left center/auto 170px!important;filter:brightness(0) invert(1)!important;opacity:.09!important;transform:rotate(-8deg)!important;border-radius:0!important;pointer-events:none;z-index:-1!important;display:block!important}
+html body #fks-root .pro-steps .pro-steps-h,html body #fks-root .pro-steps li b,html body #fks-root .pro-steps li span:not(.pro-n){color:#fff!important}
