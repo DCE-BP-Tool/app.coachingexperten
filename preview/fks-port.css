@@ -636,3 +636,4 @@ html body #fks-root .final-box .final-usp svg{fill:#fff!important;stroke:#fff!im
 html body #fks-root .final-box .final-btns .btn-amber{background:#fff!important;color:#1881B0!important;border-color:#fff!important;box-shadow:none!important}
 html body #fks-root .final-box .final-btns .btn-line{background:transparent!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.7)!important;box-shadow:none!important}
 html body #fks-root .final-box .final-usp svg{background:#fff!important;fill:none!important;stroke:#14628a!important;color:#14628a!important}html body #fks-root .final-box .final-usp svg *{fill:none!important;stroke:#14628a!important}
+html body #fks-root .use-box .use-tab:not(.on){color:#fff!important}
