@@ -2675,6 +2675,7 @@ async function initPasswordReset(){
     sub.textContent = 'Dieser Link ist abgelaufen oder wurde schon benutzt.';
     showErr(err,'Fordere über „Passwort vergessen?“ einfach einen neuen Link an.');
     document.getElementById('resetSaveBtn').style.display='none';
+    document.querySelectorAll('#panelReset .fg').forEach(el=>el.style.display='none');
   }
 }
 
