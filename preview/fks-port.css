@@ -451,6 +451,7 @@ html body #fks-root .ck-row:not(.sel) .ck-box{background:#fff!important}
 /* Handy: überall 15 px Seitenabstand */
 @media (max-width:980px){
 html body #fks-root > section{padding-left:15px!important;padding-right:15px!important}
+html body #fks-root > section.hero{padding-left:0!important;padding-right:0!important}
 html body #fks-root .hero-in{padding-left:15px!important;padding-right:15px!important}
 html body #fks-root .hero-card{margin-left:0!important;margin-right:0!important}
 }
