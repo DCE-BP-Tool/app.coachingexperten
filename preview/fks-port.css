@@ -578,3 +578,13 @@ html body #fks-root .rg-brief li b{display:block!important;font-size:17px!import
 @media(max-width:767px){html body #fks-root .rg-brief{padding:22px 18px!important;row-gap:16px!important}html body #fks-root .rg-brief li{padding:16px 18px!important}}
 /* Inhaltsübersicht am Desktop immer offen (auch nach Drehen/Größenänderung) */
 @media(min-width:1025px){html body #fks-root .rg-toc::details-content{content-visibility:visible!important;display:block!important;height:auto!important}}
+/* Mehr dunkelblaue Kacheln: Infobox, Seiten-Kasten "Unterlagen fertig?", zwei Kacheln bei "Woran ... hängen" */
+html body #fks-root :is(.rg-brief,.rg-cta,.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)){position:relative!important;overflow:hidden!important;isolation:isolate;border:0!important;box-shadow:none!important;background:radial-gradient(120% 80% at 100% 0%,#2a9fd4 0%,rgba(42,159,212,0) 60%),linear-gradient(165deg,#0d3550 0%,#14628a 55%,#1881B0 100%)!important;color:#fff!important}
+html body #fks-root :is(.rg-brief,.rg-cta,.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4))::after{content:""!important;position:absolute!important;right:-34px;bottom:-34px;width:150px;height:150px;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) no-repeat left center/auto 150px;filter:brightness(0) invert(1);opacity:.09;transform:rotate(-8deg);pointer-events:none;z-index:-1;display:block!important}
+html body #fks-root :is(.rg-brief .rg-box-h,.rg-cta b,.feat-grid > li:nth-child(1) h3,.feat-grid > li:nth-child(4) h3){color:#fff!important}
+html body #fks-root :is(.rg-cta span,.feat-grid > li:nth-child(1) p,.feat-grid > li:nth-child(4) p){color:rgba(255,255,255,.82)!important}
+html body #fks-root :is(.feat-grid > li:nth-child(1) small,.feat-grid > li:nth-child(4) small){color:#9FD6F0!important;background:rgba(255,255,255,.12)!important;border-color:transparent!important}
+html body #fks-root :is(.rg-brief,.feat-grid > li:nth-child(1),.feat-grid > li:nth-child(4)) .fx-ic svg.sfi{fill:#9FD6F0!important}
+html body #fks-root .rg-brief li{background:rgba(255,255,255,.1)!important;color:rgba(255,255,255,.9)!important;backdrop-filter:blur(6px)}
+html body #fks-root .rg-brief li b{color:#9FD6F0!important}
+html body #fks-root .rg-cta .btn{background:#fff!important;color:#1881B0!important;border-color:#fff!important}
