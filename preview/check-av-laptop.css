@@ -1,0 +1,28 @@
+/* ═══ CHECK-SEITE: Laptop mit Antrag (wie app.die-coachingexperten.de) ═══ */
+html body #av-root .gz-stage.gz-lap{display:block;height:auto;min-height:0;perspective:1800px}
+html body #av-root .gzl{transform:rotateX(5deg);transform-origin:50% 100%;max-width:600px;margin:0 auto}
+html body #av-root .gzl-lid{position:relative;background:#1d2230;border-radius:20px 20px 9px 9px;padding:12px 12px 16px;box-shadow:inset 0 0 0 1.5px #3a4152,0 50px 90px -40px rgba(37,42,58,.55),0 30px 60px -30px rgba(24,129,176,.35)}
+html body #av-root .gzl-lid::before{content:"";position:absolute;top:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#2c3242}
+html body #av-root .gzl-scr{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#E9EEF3;display:flex;flex-direction:column}
+html body #av-root .gzl-bar{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:7px 10px;background:#fff;border-bottom:1px solid #e3e9ef;font-family:Poppins,sans-serif}
+html body #av-root .gzl-bar i{width:7px;height:7px;border-radius:50%;background:#dfe5eb}
+html body #av-root .gzl-t{margin-left:8px;font-size:10.5px;font-weight:600;color:#252A3A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #av-root .gzl-live{margin-left:auto;font-size:9.5px;color:#1881B0;font-weight:600;display:flex;align-items:center;gap:5px;white-space:nowrap}
+html body #av-root .gzl-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 3px rgba(47,179,107,.18)}
+html body #av-root .gzl-doc{flex:1;overflow:hidden;display:flex;justify-content:center;padding-top:12px}
+html body #av-root .gzl-pages{display:flex;gap:16px;transform:scale(var(--gk,.68));transform-origin:50% 0;height:max-content}
+html body #av-root .gzl-pages .sheet{position:relative!important;inset:auto!important;transform:none!important;margin:0!important;width:315px!important;flex:0 0 315px;box-shadow:0 1px 2px rgba(16,42,67,.08),0 10px 24px -12px rgba(16,42,67,.25)!important;animation:none!important}
+html body #av-root .gzl-base{height:16px;margin:0 -5.5%;background:linear-gradient(#e4e8ec,#c9d0d7 60%,#aab3bc);border-radius:0 0 18px 18px/0 0 14px 14px;position:relative}
+html body #av-root .gzl-base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:6px;margin-left:-8%;background:#b9c1c9;border-radius:0 0 10px 10px}
+html body #av-root .gz-lap .stage-tag{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;margin:22px auto 0;display:table}
+html body #av-root .fm-decl{font-size:10px;line-height:1.45;color:#4a5568;margin:6px 0 10px}
+@media(max-width:700px){html body #av-root .gzl-lid{border-radius:12px 12px 6px 6px;padding:6px 6px 8px}html body #av-root .gzl-base{height:9px}html body #av-root .gzl-bar{padding:4px 6px}html body #av-root .gzl-t{font-size:7px}html body #av-root .gzl-live{font-size:6.5px}html body #av-root .gzl-doc{padding-top:6px}}
+@media(min-width:981px){html body #av-root .hero-in{grid-template-columns:minmax(0,1fr) 380px!important;column-gap:48px!important}
+html body #av-root .gz-lap .gzl{max-width:none}
+html body #av-root .hero-card{min-height:0!important;padding:24px 24px 20px!important;align-self:center}
+html body #av-root .hero-card .opt{padding:11px 14px!important;min-height:0!important}
+html body #av-root .hero-card .opt b,html body #av-root .hero-card .opt strong{font-size:15px!important}
+html body #av-root .hero-card .opt small,html body #av-root .hero-card .opt span{font-size:12.5px!important}
+html body #av-root .hero-card h2,html body #av-root .hero-card h3,html body #av-root .hero-card .gz-q-t{font-size:20px!important;line-height:1.25!important}}
+@media(max-width:980px){html body #av-root .gz-stage.gz-lap{width:100%!important;max-width:none!important;height:auto!important;box-sizing:border-box;margin-left:0!important;margin-right:0!important;margin-top:28px!important;margin-bottom:0!important;padding:0 18px!important;transform:none!important}html body #av-root .gz-lap .gzl{max-width:none}}
+html body #av-root .hero-card{min-height:0!important}
