@@ -655,3 +655,11 @@ html body #gz-root .gz-qc-cta>.btn{position:relative}
 html body #gz-root .gz-res>div:not(.hi) .rg-tag{background:#fff!important;color:#1881B0!important;border:0!important}
 html body #gz-root .gz-faq-side .sec-h{text-align:left!important;margin-left:0!important;margin-right:0!important}
 html body #gz-root :is(h1,h2,h3,h4,p,li,b,strong,span,small,a,summary,dd,dt):not(.btn):not(.rg-tag):not(.gzl-t):not(.gzl-live){-webkit-hyphens:auto!important;hyphens:auto!important;overflow-wrap:break-word}
+
+/* DCE-FINAL-BOX-VOLL */
+@media(min-width:981px){html:not(#dce0) body #gz-root .final-box{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;column-gap:64px!important;padding:64px 72px!important;max-width:1200px!important;width:100%!important;box-sizing:border-box}
+html:not(#dce0) body #gz-root .final-copy{max-width:none!important;width:auto!important}
+html:not(#dce0) body #gz-root .final-copy :is(h2,p,ul){max-width:none!important}
+html:not(#dce0) body #gz-root .final-fig{justify-self:stretch!important;display:flex!important;flex-direction:column;align-items:center;max-width:none!important;width:auto!important}
+html:not(#dce0) body #gz-root .final-fig .gz-mock-card{width:100%!important;max-width:420px!important}}
+html:not(#dce0) body #gz-root .final-box{margin-left:auto!important;margin-right:auto!important}
