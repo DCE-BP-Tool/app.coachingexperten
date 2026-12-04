@@ -663,3 +663,7 @@ html:not(#dce0) body #av-root .final-copy :is(h2,p,ul){max-width:none!important}
 html:not(#dce0) body #av-root .final-fig{justify-self:stretch!important;display:flex!important;flex-direction:column;align-items:center;max-width:none!important;width:auto!important}
 html:not(#dce0) body #av-root .final-fig .gz-mock-card{width:100%!important;max-width:420px!important}}
 html:not(#dce0) body #av-root .final-box{margin-left:auto!important;margin-right:auto!important}
+
+/* Ergebnis-Karte bleibt in ihrer Spalte */
+html:not(#dce0) body #av-root .hero-card{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+html:not(#dce0) body #av-root .hero-card .btn{white-space:normal!important;text-align:center;max-width:100%}
