@@ -653,3 +653,4 @@ html body #gz-root .gz-res>div.hi a{text-decoration:underline;text-underline-off
 html body #gz-root .gz-res>div.hi .rg-tag{position:static!important;align-self:flex-start;transform:none!important;margin:0 0 14px!important}
 html body #gz-root .gz-qc-cta>.btn{position:relative}
 html body #gz-root .gz-res>div:not(.hi) .rg-tag{background:#fff!important;color:#1881B0!important;border:0!important}
+html body #gz-root .gz-faq-side .sec-h{text-align:left!important;margin-left:0!important;margin-right:0!important}
