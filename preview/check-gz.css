@@ -654,3 +654,4 @@ html body #gz-root .gz-res>div.hi .rg-tag{position:static!important;align-self:f
 html body #gz-root .gz-qc-cta>.btn{position:relative}
 html body #gz-root .gz-res>div:not(.hi) .rg-tag{background:#fff!important;color:#1881B0!important;border:0!important}
 html body #gz-root .gz-faq-side .sec-h{text-align:left!important;margin-left:0!important;margin-right:0!important}
+html body #gz-root :is(h1,h2,h3,h4,p,li,b,strong,span,small,a,summary,dd,dt):not(.btn):not(.rg-tag):not(.gzl-t):not(.gzl-live){-webkit-hyphens:auto!important;hyphens:auto!important;overflow-wrap:break-word}
