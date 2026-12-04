@@ -645,8 +645,10 @@ html body #gz-root .gz-qc-a span{background:#fff;border:0;border-radius:980px;pa
 html body #gz-root .gz-qc-a span:first-child{background:#1881B0;color:#fff}
 html body #gz-root .gz-qc-cta,html body #gz-root .gz-res>div.hi{position:relative;overflow:hidden;border:0;box-shadow:none;border-radius:24px;padding:30px 28px 32px;background:radial-gradient(120% 80% at 100% 0%,#2a9fd4 0%,rgba(42,159,212,0) 60%),linear-gradient(165deg,#0d3550 0%,#14628a 55%,#1881B0 100%)}
 html body #gz-root .gz-qc-cta>*,html body #gz-root .gz-res>div.hi>*{position:relative;z-index:1}
-html body #gz-root .gz-qc-cta::after,html body #gz-root .gz-res>div.hi::after{content:"";position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) center/contain no-repeat;filter:brightness(0) invert(1);opacity:.1;pointer-events:none;z-index:0}
+html body #gz-root .gz-qc-cta::after,html body #gz-root .gz-res>div.hi::after{content:"";position:absolute;right:18px;bottom:18px;width:120px;height:46px;background:url(https://die-coachingexperten.de/wp-content/uploads/2024/12/Logo-Beratungsdienst-e1769524363707.png) center/contain no-repeat;filter:brightness(0) invert(1);opacity:.1;pointer-events:none;z-index:0}
 html body #gz-root .gz-res>div.hi :is(b,p,small,a,strong){color:#fff}
 html body #gz-root .gz-res>div.hi .rg-tag{background:rgba(255,255,255,.16);color:#fff}
 html body #gz-root .gz-res>div.hi .gz-res-amt{background:rgba(255,255,255,.14)}
 html body #gz-root .gz-res>div.hi a{text-decoration:underline;text-underline-offset:3px}
+html body #gz-root .gz-res>div.hi .rg-tag{position:static!important;align-self:flex-start;transform:none!important;margin:0 0 14px!important}
+html body #gz-root .gz-qc-cta>.btn{position:relative}
